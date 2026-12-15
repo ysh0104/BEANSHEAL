@@ -29,6 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initNoticePopup();
   initScrollAnimations();
   initStatCounterAnimation();
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'beansheal_company_info' || e.key === 'beansheal_custom_company_info') {
+      loadDynamicCompanyInfo();
+    }
+  });
 });
 
 function initAutoLoginRedirect() {
@@ -103,9 +109,29 @@ function loadDynamicCompanyInfo() {
     document.getElementById('footer-company-tel').textContent = `TEL : ${info.phone} | FAX : ${info.fax} | 전화상담시간: ${info.hours}`;
   }
 
+  const telHref = phoneToTelHref(info.phone);
+
+  const headerQuickPhone = document.getElementById('header-quick-phone');
+  if (headerQuickPhone) {
+    headerQuickPhone.href = telHref;
+  }
+  const headerQuickPhoneNumber = document.getElementById('header-quick-phone-number');
+  if (headerQuickPhoneNumber) {
+    headerQuickPhoneNumber.textContent = info.phone;
+  }
+
+  const gnbMobilePhone = document.getElementById('gnb-mobile-phone');
+  if (gnbMobilePhone) {
+    gnbMobilePhone.href = telHref;
+  }
+  const gnbMobilePhoneNumber = document.getElementById('gnb-mobile-phone-number');
+  if (gnbMobilePhoneNumber) {
+    gnbMobilePhoneNumber.textContent = info.phone;
+  }
+
   const floatingCallBtn = document.getElementById('floating-call-btn');
   if (floatingCallBtn) {
-    floatingCallBtn.href = phoneToTelHref(info.phone);
+    floatingCallBtn.href = telHref;
     floatingCallBtn.setAttribute('aria-label', `전화 상담 ${info.phone}`);
   }
   const floatingCallNumber = document.getElementById('floating-call-btn-number');

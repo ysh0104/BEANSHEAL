@@ -78,7 +78,7 @@
         <a href="#faq" class="gnb-link">FAQ</a>
         <a href="#location" class="gnb-link">오시는 길</a>
         <div class="gnb-mobile-cta">
-          <a href="tel:031-969-2428" class="gnb-mobile-phone"><i class="fas fa-phone-alt"></i> 031-969-2428</a>
+          <a href="tel:031-969-2428" class="gnb-mobile-phone" id="gnb-mobile-phone"><i class="fas fa-phone-alt"></i> <span id="gnb-mobile-phone-number">031-969-2428</span></a>
           <button class="btn btn-primary btn-sm" onclick="openInquiryModal()">실시간 문의</button>
           <a href="/login" class="gnb-admin-login" aria-label="BEANSHEAL Workspace — 사내 업무 로그인">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -91,9 +91,9 @@
       </nav>
 
       <div class="header-actions">
-        <a href="tel:031-969-2428" class="quick-phone">
+        <a href="tel:031-969-2428" class="quick-phone" id="header-quick-phone">
           <i class="fas fa-phone-alt"></i>
-          <span>031-969-2428</span>
+          <span id="header-quick-phone-number">031-969-2428</span>
         </a>
         <button class="btn btn-primary btn-sm header-cta" onclick="openInquiryModal()">
           문의하기
