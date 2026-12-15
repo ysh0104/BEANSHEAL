@@ -34,7 +34,6 @@ import MemoRichEditor from "@/components/MemoRichEditor";
 import MemoRichContent from "@/components/MemoRichContent";
 import MemoPresetsManager from "@/components/MemoPresetsManager";
 import WeeklyPlanView from "@/components/WeeklyPlanView";
-import MyWeeklyShiftStrip from "@/components/MyWeeklyShiftStrip";
 import MonthlyScheduleCalendar from "@/components/MonthlyScheduleCalendar";
 import MobileScheduleAgenda from "@/components/MobileScheduleAgenda";
 import { ScheduleCalendarHeaderLeft, ScheduleCalendarHeaderRight } from "@/components/ScheduleCalendarHeader";
@@ -1381,8 +1380,6 @@ export default function Home() {
           </div>
         );
       })()}
-
-      <MyWeeklyShiftStrip userName={user?.name} userId={user?.id} />
 
       {/* 🌟 2D 자유형 드래그 앤 드롭 & 코너 리사이즈 그리드 컨테이너 */}
       <div 
