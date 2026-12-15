@@ -196,11 +196,29 @@ function getAvatarBadge(name: string) {
   return { initial, colorClass: avatarColors[colorIndex] };
 }
 
+function getMonthCalendarWeeks(year: number, month: number): Array<{ weekNum: number; startDay: number; endDay: number }> {
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const weeks: Array<{ weekNum: number; startDay: number; endDay: number }> = [];
+  let startDay = 1;
+  let weekNum = 1;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dow = new Date(year, month - 1, d).getDay(); // 0 = 일요일
+    if (dow === 0 || d === daysInMonth) {
+      weeks.push({ weekNum, startDay, endDay: d });
+      weekNum++;
+      startDay = d + 1;
+    }
+  }
+  return weeks;
+}
+
 function getTodayWeekNum(year: number, month: number): number {
   const today = new Date();
   if (today.getFullYear() === year && today.getMonth() + 1 === month) {
     const day = today.getDate();
-    return Math.min(Math.ceil(day / 7), 5);
+    const weeks = getMonthCalendarWeeks(year, month);
+    const found = weeks.find((w) => day >= w.startDay && day <= w.endDay);
+    if (found) return found.weekNum;
   }
   return 1;
 }
@@ -763,17 +781,27 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
     return map;
   }, [rows, daysInMonth]);
 
+  const monthWeeks = useMemo(
+    () => getMonthCalendarWeeks(currentYear, currentMonth),
+    [currentYear, currentMonth]
+  );
+
+  const currentWeekRange = useMemo(
+    () =>
+      monthWeeks.find((w) => w.weekNum === selectedWeek) ||
+      monthWeeks[monthWeeks.length - 1] || { weekNum: 1, startDay: 1, endDay: daysInMonth },
+    [monthWeeks, selectedWeek, daysInMonth]
+  );
+
   const visibleDaysHeader = useMemo(() => {
     if (viewMode === "주간") {
-      const startDay = (selectedWeek - 1) * 7 + 1;
-      const endDay = Math.min(selectedWeek * 7, daysInMonth);
-      return daysHeader.filter((d) => d.day >= startDay && d.day <= endDay);
+      return daysHeader.filter((d) => d.day >= currentWeekRange.startDay && d.day <= currentWeekRange.endDay);
     }
     if (viewMode === "일간") {
       return daysHeader.filter((d) => d.day === 1);
     }
     return daysHeader;
-  }, [daysHeader, viewMode, selectedWeek, daysInMonth]);
+  }, [daysHeader, viewMode, currentWeekRange]);
 
   const scheduleTableMinWidth = useMemo(() => {
     const nameCol = viewMode === "월간" ? 170 : 130;
@@ -935,18 +963,16 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
     if (selectedWeek > 1) {
       setSelectedWeek((prev) => prev - 1);
     } else {
-      if (currentMonth === 1) {
-        setCurrentYear((prev) => prev - 1);
-        setCurrentMonth(12);
-      } else {
-        setCurrentMonth((prev) => prev - 1);
-      }
-      setSelectedWeek(5);
+      const prevYear = currentMonth === 1 ? currentYear - 1 : currentYear;
+      const prevMonth = currentMonth === 1 ? 12 : currentMonth - 1;
+      setCurrentYear(prevYear);
+      setCurrentMonth(prevMonth);
+      setSelectedWeek(getMonthCalendarWeeks(prevYear, prevMonth).length);
     }
   };
 
   const handleNextWeek = () => {
-    if (selectedWeek < 5) {
+    if (selectedWeek < monthWeeks.length) {
       setSelectedWeek((prev) => prev + 1);
     } else {
       if (currentMonth === 12) {
@@ -959,8 +985,8 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
     }
   };
 
-  const weekStartDay = (selectedWeek - 1) * 7 + 1;
-  const weekEndDay = Math.min(selectedWeek * 7, daysInMonth);
+  const weekStartDay = currentWeekRange.startDay;
+  const weekEndDay = currentWeekRange.endDay;
 
   return (
     <div className="w-full bg-white p-2 sm:p-5 rounded-2xl font-sans border border-slate-200 shadow-xs space-y-3 sm:space-y-4">
@@ -1266,7 +1292,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
         </p>
         <div className="overflow-x-auto scrollbar-thin">
           <table
-            className="w-max text-xs text-center border-collapse"
+            className={`${viewMode === "월간" ? "w-max" : "w-full"} text-xs text-center border-collapse`}
             style={{ minWidth: scheduleTableMinWidth }}
           >
             <thead>
