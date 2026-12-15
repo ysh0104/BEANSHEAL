@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { getDashboardItems } from "@/app/actions/database";
 import { parseEcountExcel } from "@/utils/excelParser"; 
 import { 
@@ -157,6 +157,7 @@ const cleanAndDeduplicateAuditList = (list: any[]): any[] => {
 };
 
 function AuditPageContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialTab = searchParams.get("tab") === "calibration" ? "calibration" : searchParams.get("tab") === "health" ? "health" : "documents";
   const [activeTab, setActiveTab] = useState<"documents" | "health" | "calibration">(initialTab);
@@ -165,8 +166,14 @@ function AuditPageContent() {
     const tabParam = searchParams.get("tab");
     if (tabParam === "calibration") setActiveTab("calibration");
     else if (tabParam === "health") setActiveTab("health");
-    else if (tabParam === "documents") setActiveTab("documents");
+    else setActiveTab("documents");
   }, [searchParams]);
+
+  const handleSelectTab = (tab: "documents" | "health" | "calibration") => {
+    setActiveTab(tab);
+    const nextUrl = tab === "documents" ? "/audit" : `/audit?tab=${tab}`;
+    router.replace(nextUrl, { scroll: false });
+  };
 
   const { canEdit } = useCanEdit("qa");
   const [scrapedItems, setScrapedItems] = useState<any[]>([]);
@@ -598,7 +605,7 @@ function AuditPageContent() {
       <div className="flex items-center gap-2 border-b border-gray-200 pb-1 overflow-x-auto -mx-1 px-1">
         <button
           type="button"
-          onClick={() => setActiveTab("documents")}
+          onClick={() => handleSelectTab("documents")}
           className={`px-3 sm:px-5 py-2.5 text-xs sm:text-base font-extrabold rounded-t-xl transition-all cursor-pointer border-t border-x whitespace-nowrap shrink-0 ${
             activeTab === "documents"
               ? "bg-white text-indigo-700 border-gray-300 shadow-xs border-b-2 border-b-white -mb-1"
@@ -611,7 +618,7 @@ function AuditPageContent() {
 
         <button
           type="button"
-          onClick={() => setActiveTab("health")}
+          onClick={() => handleSelectTab("health")}
           className={`px-3 sm:px-5 py-2.5 text-xs sm:text-base font-extrabold rounded-t-xl transition-all cursor-pointer border-t border-x flex items-center gap-2 whitespace-nowrap shrink-0 ${
             activeTab === "health"
               ? "bg-white text-indigo-700 border-gray-300 shadow-xs border-b-2 border-b-white -mb-1"
@@ -624,7 +631,7 @@ function AuditPageContent() {
 
         <button
           type="button"
-          onClick={() => setActiveTab("calibration")}
+          onClick={() => handleSelectTab("calibration")}
           className={`px-3 sm:px-5 py-2.5 text-xs sm:text-base font-extrabold rounded-t-xl transition-all cursor-pointer border-t border-x flex items-center gap-2 whitespace-nowrap shrink-0 ${
             activeTab === "calibration"
               ? "bg-white text-indigo-700 border-gray-300 shadow-xs border-b-2 border-b-white -mb-1"
