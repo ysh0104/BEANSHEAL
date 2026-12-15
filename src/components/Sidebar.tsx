@@ -85,6 +85,7 @@ export default function Sidebar() {
       items: [
         { name: "재고 · 생산입고", path: "/inventory" },
         { name: "바코드 / QR 스캔", path: "/scan" },
+        { name: "QR 라벨 발행기", path: "/labels" },
       ],
     },
     {
@@ -109,7 +110,7 @@ export default function Sidebar() {
       name: "시스템/사용자 관리",
       items: [
         { name: "사용자 및 권한 설정", path: "/admin/users" },
-        ...(isSuperAdmin ? [{ name: "이카ount 엑셀 봇 설정", path: "/admin/ecount-bot" }] : []),
+        ...(isSuperAdmin ? [{ name: "이카운트 엑셀 봇 설정", path: "/admin/ecount-bot" }] : []),
       ],
     },
   ];
