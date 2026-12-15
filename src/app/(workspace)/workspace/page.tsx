@@ -371,7 +371,7 @@ export default function Home() {
           localStorage.setItem("beansheal_calibration_items", JSON.stringify(calRes.data));
         }
 
-        if (hcRes?.data && hcRes.data.length > 0) {
+        if (hcRes?.success && Array.isArray(hcRes.data)) {
           setHealthCheckAlertStats(calcHcStats(hcRes.data));
           localStorage.setItem("beansheal_health_check_items", JSON.stringify(hcRes.data));
         }

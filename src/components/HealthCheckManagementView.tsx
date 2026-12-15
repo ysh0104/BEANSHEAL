@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { HealthCheckItem, DEFAULT_HEALTH_CHECK_ITEMS } from "@/lib/healthCheckData";
+import { HealthCheckItem } from "@/lib/healthCheckData";
 import { getHealthCheckItemsFromSupabase, saveHealthCheckItemsToSupabase } from "@/app/actions/healthCheckActions";
 
 interface HealthCheckManagementViewProps {
@@ -9,7 +9,7 @@ interface HealthCheckManagementViewProps {
 }
 
 export default function HealthCheckManagementView({ canEdit = true }: HealthCheckManagementViewProps) {
-  const [items, setItems] = useState<HealthCheckItem[]>(DEFAULT_HEALTH_CHECK_ITEMS);
+  const [items, setItems] = useState<HealthCheckItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<"ALL" | "OVERDUE" | "UPCOMING" | "NORMAL">("ALL");
@@ -35,7 +35,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
       if (cached) {
         try {
           const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) setItems(parsed);
+          if (Array.isArray(parsed)) setItems(parsed);
         } catch {}
       }
     }
@@ -46,9 +46,11 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
     setIsLoading(true);
     try {
       const res = await getHealthCheckItemsFromSupabase();
-      if (res.success && res.data && res.data.length > 0) {
+      if (res.success && Array.isArray(res.data)) {
         setItems(res.data);
         localStorage.setItem("beansheal_health_check_items", JSON.stringify(res.data));
+      } else if (!res.success && res.error) {
+        console.error("[HealthCheck fetch error]:", res.error);
       }
     } catch (e) {
       console.error(e);
@@ -115,7 +117,10 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
   const handleSaveItems = async (newItems: HealthCheckItem[]) => {
     setItems(newItems);
     localStorage.setItem("beansheal_health_check_items", JSON.stringify(newItems));
-    await saveHealthCheckItemsToSupabase(newItems);
+    const res = await saveHealthCheckItemsToSupabase(newItems);
+    if (!res.success) {
+      alert(`Supabase 저장 중 오류가 발생했습니다: ${res.error || "알 수 없는 오류"}`);
+    }
   };
 
   const handleOpenAddModal = () => {
