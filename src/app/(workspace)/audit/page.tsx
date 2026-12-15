@@ -620,9 +620,6 @@ function AuditPageContent() {
         >
           <span className="sm:hidden">보건증</span>
           <span className="hidden sm:inline">건강진단결과서 (보건증) 관리대장</span>
-          <span className="bg-emerald-600 text-white text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-full font-mono font-bold">
-            14명
-          </span>
         </button>
 
         <button
