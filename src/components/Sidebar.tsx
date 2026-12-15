@@ -139,7 +139,7 @@ export default function Sidebar() {
       }
       return false;
     } else {
-      if (typeof window !== "undefined" && window.location.search.includes("tab=calibration") && path === "/audit") {
+      if (typeof window !== "undefined" && path === "/audit" && /[?&]tab=/.test(window.location.search)) {
         return false;
       }
       return pathname === path || pathname.startsWith(path + "/");
