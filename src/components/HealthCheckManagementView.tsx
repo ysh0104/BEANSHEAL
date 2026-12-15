@@ -83,7 +83,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
         days: diffDays,
         status: "OVERDUE",
         label: `검진기한 만료 (D+${Math.abs(diffDays)}일)`,
-        badgeClass: "bg-rose-100 text-rose-900 border-rose-300 font-extrabold animate-pulse",
+        badgeClass: "bg-rose-100 text-rose-900 border-rose-300 font-semibold animate-pulse",
       };
     } else if (diffDays <= 14) {
       return {
@@ -210,7 +210,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
           <div className="flex items-center gap-3">
             <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping shrink-0" />
             <div>
-              <h4 className="text-base sm:text-lg font-extrabold text-amber-950 flex items-center gap-2">
+              <h4 className="text-base sm:text-lg font-semibold text-amber-950 flex items-center gap-2">
                 보건증 재검진 기한 경과 및 임박 알람
                 <span className="text-xs bg-rose-600 text-white font-bold px-2 py-0.5 rounded-full">
                   경고 {stats.overdue + stats.upcoming}건
@@ -243,7 +243,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
           }`}
         >
           <div className="text-xs font-bold text-gray-500">총 작업자 수</div>
-          <div className="text-2xl font-black text-gray-900 mt-1">{items.length}명</div>
+          <div className="text-2xl font-bold text-gray-900 mt-1">{items.length}명</div>
           <div className="text-[11px] text-gray-400 font-medium mt-1">보건증 관리 대상</div>
         </div>
 
@@ -261,7 +261,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
               <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
             )}
           </div>
-          <div className="text-2xl font-black text-rose-900 mt-1">{stats.overdue}명</div>
+          <div className="text-2xl font-bold text-rose-900 mt-1">{stats.overdue}명</div>
           <div className="text-[11px] text-rose-700 font-medium mt-1">즉시 재검진 필요</div>
         </div>
 
@@ -274,7 +274,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
           }`}
         >
           <div className="text-xs font-bold text-amber-700">검진 임박 (2주 이내)</div>
-          <div className="text-2xl font-black text-amber-900 mt-1">{stats.upcoming}명</div>
+          <div className="text-2xl font-bold text-amber-900 mt-1">{stats.upcoming}명</div>
           <div className="text-[11px] text-amber-700 font-medium mt-1">14일 이내 만료 예정</div>
         </div>
 
@@ -287,7 +287,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
           }`}
         >
           <div className="text-xs font-bold text-emerald-700">정상</div>
-          <div className="text-2xl font-black text-emerald-900 mt-1">{stats.normal}명</div>
+          <div className="text-2xl font-bold text-emerald-900 mt-1">{stats.normal}명</div>
           <div className="text-[11px] text-emerald-700 font-medium mt-1">유효기간 정상 유지</div>
         </div>
       </div>
@@ -319,7 +319,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button
               onClick={handleOpenAddModal}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>+</span>
               <span>신규 보건증 등록</span>
@@ -332,7 +332,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
       <div className="bg-white rounded-xl border border-gray-200 shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-gray-200 flex items-center justify-between bg-slate-50">
           <div>
-            <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
+            <h3 className="text-base font-semibold text-gray-900 flex items-center gap-2">
               건강진단결과서 (보건증) 관리대장
               <span className="text-xs font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">
                 GMP 서류
@@ -342,7 +342,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
               식품위생법 및 GMP 기준에 따른 작업자 건강진단결과서 차후판정일 자동 추적 관리
             </p>
           </div>
-          <span className="text-xs font-mono font-bold text-gray-400">
+          <span className="text-xs tabular-nums font-bold text-gray-400">
             총 {filteredItems.length}명 표시 중
           </span>
         </div>
@@ -368,14 +368,14 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
 
                 return (
                   <tr key={item.no} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3 px-4 text-center font-mono text-gray-400 font-bold">
+                    <td className="py-3 px-4 text-center tabular-nums text-gray-400 font-bold">
                       {item.no}
                     </td>
-                    <td className="py-3 px-4 font-extrabold text-slate-900">{item.name}</td>
-                    <td className="py-3 px-4 text-center font-mono font-medium text-slate-600">
+                    <td className="py-3 px-4 font-semibold text-slate-900">{item.name}</td>
+                    <td className="py-3 px-4 text-center tabular-nums font-medium text-slate-600">
                       {item.checkup_date || "-"}
                     </td>
-                    <td className="py-3 px-4 text-center font-mono font-medium text-slate-600">
+                    <td className="py-3 px-4 text-center tabular-nums font-medium text-slate-600">
                       {item.judgment_date || "-"}
                     </td>
                     <td className="py-3 px-4 text-center">
@@ -383,7 +383,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
                         {item.result_status || "정상"}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-center font-mono font-bold text-slate-900">
+                    <td className="py-3 px-4 text-center tabular-nums font-bold text-slate-900">
                       {item.next_date || "-"}
                     </td>
                     <td className="py-3 px-4 text-center">
@@ -432,7 +432,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
-              <h3 className="text-base font-extrabold text-gray-900">
+              <h3 className="text-base font-semibold text-gray-900">
                 {editingItem ? "보건증 기록 수정" : "신규 보건증(건강진단) 등록"}
               </h3>
               <button
@@ -465,7 +465,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
                     placeholder="YYYY.MM.DD"
                     value={formData.checkup_date}
                     onChange={(e) => handleCheckupDateChange(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs md:text-sm font-mono font-medium focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs md:text-sm tabular-nums font-medium focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
                   />
                 </div>
 
@@ -476,7 +476,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
                     placeholder="YYYY.MM.DD"
                     value={formData.judgment_date}
                     onChange={(e) => setFormData({ ...formData, judgment_date: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs md:text-sm font-mono font-medium focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs md:text-sm tabular-nums font-medium focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
                   />
                 </div>
               </div>
@@ -502,7 +502,7 @@ export default function HealthCheckManagementView({ canEdit = true }: HealthChec
                     placeholder="YYYY.MM.DD (+1년 자동)"
                     value={formData.next_date}
                     onChange={(e) => setFormData({ ...formData, next_date: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs md:text-sm font-mono font-bold text-blue-700 bg-blue-50/50 focus:outline-none"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs md:text-sm tabular-nums font-bold text-blue-700 bg-blue-50/50 focus:outline-none"
                   />
                 </div>
               </div>

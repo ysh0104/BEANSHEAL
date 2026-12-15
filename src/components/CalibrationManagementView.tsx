@@ -99,7 +99,7 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
         days: diffDays,
         status: "OVERDUE",
         label: `기한 경과 (D+${Math.abs(diffDays)}일)`,
-        badgeClass: "bg-red-100 text-red-800 border-red-300 font-extrabold animate-pulse",
+        badgeClass: "bg-red-100 text-red-800 border-red-300 font-semibold animate-pulse",
       };
     } else if (diffDays <= 30) {
       return {
@@ -229,13 +229,13 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
       {/* 🌟 서식 양식 헤더 정보 바 (화이트 모던 룩) */}
       <div className="bg-white border border-gray-200 text-slate-900 p-4 sm:p-5 rounded-xl shadow-2xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center font-black text-xl shadow-2xs">
+          <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center font-bold text-xl shadow-2xs">
             GMP
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">기기 검·교정 관리대장</h3>
-              <span className="text-xs bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded font-mono font-bold">
+              <h3 className="font-semibold text-lg sm:text-xl tracking-tight text-slate-900">기기 검·교정 관리대장</h3>
+              <span className="text-xs bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded tabular-nums font-bold">
                 양식번호: G-05-07-01
               </span>
             </div>
@@ -250,7 +250,7 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               <span>+ 신규 기기 등록</span>
             </button>
@@ -258,7 +258,7 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
           <button
             type="button"
             onClick={() => window.print()}
-            className="bg-white hover:bg-slate-50 text-slate-700 border border-gray-300 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold transition-colors shadow-2xs cursor-pointer"
+            className="bg-white hover:bg-slate-50 text-slate-700 border border-gray-300 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors shadow-2xs cursor-pointer"
           >
             인쇄 / 서식 출력
           </button>
@@ -276,8 +276,8 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
               : "bg-red-50 text-red-900 border-red-200 hover:bg-red-100"
           }`}
         >
-          <div className="text-xs sm:text-sm font-extrabold opacity-90">교정 기한 경과 (점검 필요)</div>
-          <div className="text-2xl sm:text-3xl font-black mt-1">{stats.overdue}건</div>
+          <div className="text-xs sm:text-sm font-semibold opacity-90">교정 기한 경과 (점검 필요)</div>
+          <div className="text-2xl sm:text-3xl font-bold mt-1">{stats.overdue}건</div>
           <div className="text-xs mt-1 font-bold opacity-80">클릭 시 즉시 조치대상 조회</div>
         </button>
 
@@ -290,8 +290,8 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
               : "bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100"
           }`}
         >
-          <div className="text-xs sm:text-sm font-extrabold opacity-90">교정 예정 임박 (30일 이내)</div>
-          <div className="text-2xl sm:text-3xl font-black mt-1">{stats.upcoming}건</div>
+          <div className="text-xs sm:text-sm font-semibold opacity-90">교정 예정 임박 (30일 이내)</div>
+          <div className="text-2xl sm:text-3xl font-bold mt-1">{stats.upcoming}건</div>
           <div className="text-xs mt-1 font-bold opacity-80">사전 일정 수립 필요</div>
         </button>
 
@@ -304,8 +304,8 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
               : "bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100"
           }`}
         >
-          <div className="text-xs sm:text-sm font-extrabold opacity-90">정상 관리 기기</div>
-          <div className="text-2xl sm:text-3xl font-black mt-1">{stats.normal}건</div>
+          <div className="text-xs sm:text-sm font-semibold opacity-90">정상 관리 기기</div>
+          <div className="text-2xl sm:text-3xl font-bold mt-1">{stats.normal}건</div>
           <div className="text-xs mt-1 font-bold opacity-80">유효기간 상태 정상</div>
         </button>
 
@@ -318,8 +318,8 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
               : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
           }`}
         >
-          <div className="text-xs sm:text-sm font-extrabold opacity-90">폐기 / 불용 기기</div>
-          <div className="text-2xl sm:text-3xl font-black mt-1">{stats.discarded}건</div>
+          <div className="text-xs sm:text-sm font-semibold opacity-90">폐기 / 불용 기기</div>
+          <div className="text-2xl sm:text-3xl font-bold mt-1">{stats.discarded}건</div>
           <div className="text-xs mt-1 font-bold opacity-80">사용 중단 보관 기기</div>
         </button>
       </div>
@@ -350,12 +350,12 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-gray-700">
+        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700">
           <span>필터:</span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="border border-gray-300 rounded-lg px-3 py-1.5 bg-white text-xs sm:text-sm font-extrabold text-gray-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-2xs cursor-pointer"
+            className="border border-gray-300 rounded-lg px-3 py-1.5 bg-white text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-2xs cursor-pointer"
           >
             <option value="ALL">전체 보기 ({items.length}건)</option>
             <option value="OVERDUE">교정 기한 경과 ({stats.overdue}건)</option>
@@ -372,16 +372,16 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
           <table className="w-full text-left text-xs sm:text-sm whitespace-nowrap border-collapse">
             <thead className="bg-slate-100 text-slate-900 border-b border-slate-200">
               <tr>
-                <th className="p-3.5 font-black text-center w-14 border-r border-slate-200">NO</th>
-                <th className="p-3.5 font-black min-w-[160px] border-r border-slate-200">기기명</th>
-                <th className="p-3.5 font-black min-w-[120px] border-r border-slate-200">관리번호</th>
-                <th className="p-3.5 font-black min-w-[130px] text-center border-r border-slate-200">공인기관 검·교정 일자</th>
-                <th className="p-3.5 font-black min-w-[130px] text-center border-r border-slate-200">자체 검·교정 일자</th>
-                <th className="p-3.5 font-black min-w-[140px] text-center border-r border-slate-200">차기 검·교정 예정 일자</th>
-                <th className="p-3.5 font-black text-center w-24 border-r border-slate-200">교정 주기</th>
-                <th className="p-3.5 font-black text-center min-w-[150px] border-r border-slate-200">자동 알람 상태</th>
-                <th className="p-3.5 font-black min-w-[120px] border-r border-slate-200">비고</th>
-                {canEdit && <th className="p-3.5 font-black text-center w-24">관리</th>}
+                <th className="p-3.5 font-bold text-center w-14 border-r border-slate-200">NO</th>
+                <th className="p-3.5 font-bold min-w-[160px] border-r border-slate-200">기기명</th>
+                <th className="p-3.5 font-bold min-w-[120px] border-r border-slate-200">관리번호</th>
+                <th className="p-3.5 font-bold min-w-[130px] text-center border-r border-slate-200">공인기관 검·교정 일자</th>
+                <th className="p-3.5 font-bold min-w-[130px] text-center border-r border-slate-200">자체 검·교정 일자</th>
+                <th className="p-3.5 font-bold min-w-[140px] text-center border-r border-slate-200">차기 검·교정 예정 일자</th>
+                <th className="p-3.5 font-bold text-center w-24 border-r border-slate-200">교정 주기</th>
+                <th className="p-3.5 font-bold text-center min-w-[150px] border-r border-slate-200">자동 알람 상태</th>
+                <th className="p-3.5 font-bold min-w-[120px] border-r border-slate-200">비고</th>
+                {canEdit && <th className="p-3.5 font-bold text-center w-24">관리</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
@@ -389,27 +389,27 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
                 const info = getDDayInfo(item.next_date, item.remark);
                 return (
                   <tr key={item.no} className="hover:bg-slate-50 transition-colors">
-                    <td className="p-3.5 font-mono font-bold text-center text-slate-700 border-r border-gray-100">
+                    <td className="p-3.5 tabular-nums font-bold text-center text-slate-700 border-r border-gray-100">
                       {item.no}
                     </td>
-                    <td className="p-3.5 font-extrabold text-slate-900 border-r border-gray-100 text-sm">{item.name}</td>
-                    <td className="p-3.5 font-mono font-black text-indigo-700 border-r border-gray-100 text-sm">
+                    <td className="p-3.5 font-semibold text-slate-900 border-r border-gray-100 text-sm">{item.name}</td>
+                    <td className="p-3.5 tabular-nums font-bold text-indigo-700 border-r border-gray-100 text-sm">
                       {item.code}
                     </td>
-                    <td className="p-3.5 text-center font-mono font-bold text-slate-800 border-r border-gray-100">
+                    <td className="p-3.5 text-center tabular-nums font-bold text-slate-800 border-r border-gray-100">
                       {item.external_date || "-"}
                     </td>
-                    <td className="p-3.5 text-center font-mono font-bold text-slate-800 border-r border-gray-100">
+                    <td className="p-3.5 text-center tabular-nums font-bold text-slate-800 border-r border-gray-100">
                       {item.internal_date || "-"}
                     </td>
-                    <td className="p-3.5 text-center font-mono font-black text-slate-900 border-r border-gray-100 text-sm">
+                    <td className="p-3.5 text-center tabular-nums font-bold text-slate-900 border-r border-gray-100 text-sm">
                       {item.next_date || "-"}
                     </td>
-                    <td className="p-3.5 text-center font-black text-slate-800 border-r border-gray-100">
+                    <td className="p-3.5 text-center font-bold text-slate-800 border-r border-gray-100">
                       {item.cycle || "1년"}
                     </td>
                     <td className="p-3.5 text-center border-r border-gray-100">
-                      <span className={`px-3 py-1 rounded-md text-xs border inline-block font-extrabold ${info.badgeClass}`}>
+                      <span className={`px-3 py-1 rounded-md text-xs border inline-block font-semibold ${info.badgeClass}`}>
                         {info.label}
                       </span>
                     </td>
@@ -422,7 +422,7 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
                           <button
                             type="button"
                             onClick={() => handleOpenEditModal(item)}
-                            className="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-800 font-extrabold rounded border border-gray-300 text-xs cursor-pointer transition-colors"
+                            className="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-800 font-semibold rounded border border-gray-300 text-xs cursor-pointer transition-colors"
                           >
                             수정
                           </button>
@@ -457,7 +457,7 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn">
           <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-lg overflow-hidden">
             <div className="bg-white border-b border-gray-200 text-slate-900 px-5 py-3.5 flex justify-between items-center">
-              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
+              <h3 className="font-semibold text-sm sm:text-base text-slate-900">
                 {editingItem ? `NO.${editingItem.no} 기기 검·교정 정보 수정` : "신규 검·교정 기기 등록"}
               </h3>
               <button
@@ -488,7 +488,7 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
                     value={formData.code || ""}
                     onChange={(e) => setFormData({ ...formData, code: e.target.value })}
                     placeholder="예: BH-Q-071"
-                    className="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white font-mono font-bold"
+                    className="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white tabular-nums font-bold"
                     required
                   />
                 </div>
@@ -547,7 +547,7 @@ export default function CalibrationManagementView({ canEdit = true }: Calibratio
                           const calc = handleAutoCalcNextDate(base, formData.cycle);
                           if (calc) setFormData({ ...formData, next_date: calc });
                         }}
-                        className="text-[10px] text-indigo-600 font-extrabold hover:underline cursor-pointer"
+                        className="text-[10px] text-indigo-600 font-semibold hover:underline cursor-pointer"
                       >
                         자동 계산
                       </button>

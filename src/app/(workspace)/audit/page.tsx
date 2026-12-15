@@ -640,7 +640,7 @@ function AuditPageContent() {
         >
           <span className="sm:hidden">검·교정</span>
           <span className="hidden sm:inline">기기 검·교정 관리대장 (GMP G-05-07-01)</span>
-          <span className="bg-indigo-600 text-white text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-full font-mono font-bold">
+          <span className="bg-[#1B5E20] text-white text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-full tabular-nums font-semibold">
             37종
           </span>
         </button>
@@ -682,7 +682,7 @@ function AuditPageContent() {
                 value={previewLot}
                 onChange={(e) => setPreviewLot(e.target.value)}
                 placeholder="직접 수정 가능"
-                className="text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-700 shadow-xs font-mono font-bold focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-700 shadow-xs tabular-nums font-semibold focus:outline-none focus:ring-1 focus:ring-[#2E7D32]"
               />
             </div>
 
@@ -754,7 +754,7 @@ function AuditPageContent() {
             <div className="flex items-center gap-4">
               <div className="text-xs text-gray-500 flex flex-col text-right">
                 <span className="font-bold">마지막 동기화</span>
-                <span className="font-mono text-blue-600">{lastSyncTime}</span>
+                <span className="tabular-nums text-[#1B5E20] font-semibold">{lastSyncTime}</span>
               </div>
               
               <input 
@@ -851,7 +851,7 @@ function AuditPageContent() {
                         <td className="py-2.5 pl-10 pr-4 font-bold text-gray-900 text-left max-w-[320px] truncate" title={item.cleanName}>
                           {item.cleanName}
                         </td>
-                        <td className="py-2.5 px-3 text-blue-700 font-mono font-bold text-center whitespace-nowrap">{item.lotNo}</td>
+                        <td className="py-2.5 px-3 text-[#1B5E20] tabular-nums font-semibold text-center whitespace-nowrap">{item.lotNo}</td>
                         <td className="py-2.5 px-3 text-center whitespace-nowrap">
                           <input
                             type="text"

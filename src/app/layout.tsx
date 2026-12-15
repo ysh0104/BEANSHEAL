@@ -8,7 +8,7 @@ import { BRAND } from "@/lib/branding";
 
 const notoSansKR = Noto_Sans_KR({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-noto-sans-kr",
 });
