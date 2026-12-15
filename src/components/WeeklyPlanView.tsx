@@ -172,7 +172,7 @@ export default function WeeklyPlanView({
       <div className="flex flex-col gap-2 mb-3 print:hidden shrink-0">
         <div className="min-w-0">
           {!embedded && (
-            <h2 className="text-xl md:text-2xl font-black tracking-tight text-[#1e3a5f]">
+            <h2 className="text-xl md:text-2xl font-black tracking-tight text-[#1B5E20]">
               BEANSHEAL 주간계획표
             </h2>
           )}
@@ -224,7 +224,7 @@ export default function WeeklyPlanView({
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="text-[11px] sm:text-xs font-bold px-3 py-1.5 rounded-lg bg-[#1e3a5f] text-white hover:bg-[#152a45] cursor-pointer disabled:opacity-50"
+                className="text-[11px] sm:text-xs font-bold px-3 py-1.5 rounded-lg bg-[#1B5E20] text-white hover:bg-[#144718] cursor-pointer disabled:opacity-50 transition-colors"
               >
                 {saving ? "저장 중…" : dirty ? "저장 *" : "저장"}
               </button>
@@ -249,18 +249,18 @@ export default function WeeklyPlanView({
         {days.map((day, idx) => {
           const isSat = idx === 5;
           const isSun = idx === 6;
-          const headerBg = isSun ? "bg-[#5c2b2b] text-red-100" : isSat ? "bg-[#2a4a6f] text-white" : "bg-[#1e3a5f] text-white";
-          const cellBg = isSun ? "bg-[#fff5f5]" : isSat ? "bg-[#f0f7ff]" : "bg-white";
+          const headerBg = isSun ? "bg-[#7F1D1D] text-rose-50" : isSat ? "bg-[#245C31] text-white" : "bg-[#1B5E20] text-white";
+          const cellBg = isSun ? "bg-rose-50/40" : isSat ? "bg-slate-50/70" : "bg-white";
 
           return (
-            <section key={day.dateStr} className="border border-[#9db4d0] rounded-lg overflow-hidden">
+            <section key={day.dateStr} className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
               <div className={`px-3 py-2 text-sm font-extrabold ${headerBg}`}>
                 {day.month}/{day.day} · {DAY_LABELS[idx]}
               </div>
-              <div className={`divide-y divide-[#9db4d0]/60 ${cellBg}`}>
+              <div className={`divide-y divide-slate-200 ${cellBg}`}>
                 {CATEGORIES.map((cat) => (
                   <div key={`${day.dateStr}-${cat}`} className="p-0">
-                    <div className="px-3 py-1.5 text-[11px] font-extrabold text-[#1e3a5f] bg-slate-50 border-b border-[#9db4d0]/40">
+                    <div className="px-3 py-1.5 text-[11px] font-extrabold text-[#1B5E20] bg-emerald-50/50 border-b border-slate-200/80">
                       {cat}
                     </div>
                     <WeeklyPlanCell
@@ -286,14 +286,14 @@ export default function WeeklyPlanView({
       </div>
 
       <div
-        className={`hidden md:block border border-[#9db4d0] rounded-sm overflow-x-auto overflow-y-auto ${
+        className={`hidden md:block border border-slate-200 rounded-xl overflow-x-auto overflow-y-auto shadow-2xs ${
           embedded ? "flex-1 min-h-0" : ""
         }`}
       >
         <table className="w-full min-w-[880px] border-collapse text-left">
           <thead>
-            <tr className="bg-[#1e3a5f] text-white">
-              <th className="sticky left-0 z-20 w-[64px] sm:w-[80px] border border-[#9db4d0] px-1.5 sm:px-2 py-2 text-xs sm:text-sm font-extrabold text-center bg-[#1e3a5f]">
+            <tr className="bg-[#1B5E20] text-white">
+              <th className="sticky left-0 z-20 w-[64px] sm:w-[80px] border border-emerald-900/30 px-1.5 sm:px-2 py-2.5 text-xs sm:text-sm font-extrabold text-center bg-[#1B5E20]">
                 구분
               </th>
               {days.map((day, idx) => {
@@ -302,8 +302,8 @@ export default function WeeklyPlanView({
                 return (
                   <th
                     key={day.dateStr}
-                    className={`w-[120px] min-w-[120px] border border-[#9db4d0] px-2 py-2 text-xs font-extrabold text-center ${
-                      isSun ? "bg-[#5c2b2b] text-red-100" : isSat ? "bg-[#2a4a6f]" : ""
+                    className={`w-[120px] min-w-[120px] border border-emerald-900/30 px-2 py-2.5 text-xs font-extrabold text-center ${
+                      isSun ? "bg-[#7F1D1D] text-rose-50" : isSat ? "bg-[#245C31]" : ""
                     }`}
                   >
                     {day.month}/{day.day}_{DAY_LABELS[idx]}
@@ -315,22 +315,22 @@ export default function WeeklyPlanView({
           <tbody>
             {CATEGORIES.map((cat) => (
               <tr key={cat}>
-                <td className="sticky left-0 z-10 border border-[#9db4d0] bg-[#1e3a5f] text-white text-center text-xs sm:text-sm font-extrabold align-middle px-1.5 sm:px-2 py-3 shadow-[2px_0_4px_rgba(0,0,0,0.08)]">
+                <td className="sticky left-0 z-10 border border-slate-200 bg-[#F1F8F4] text-[#1B5E20] text-center text-xs sm:text-sm font-extrabold align-middle px-1.5 sm:px-2 py-3 shadow-[2px_0_4px_rgba(0,0,0,0.04)]">
                   {cat}
                 </td>
                 {days.map((day, idx) => {
                   const isSat = idx === 5;
                   const isSun = idx === 6;
                   const cellBg = isSun
-                    ? "bg-[#fff5f5]"
+                    ? "bg-rose-50/40"
                     : isSat
-                      ? "bg-[#f0f7ff]"
+                      ? "bg-slate-50/70"
                       : "bg-white";
 
                   return (
                     <td
                       key={`${cat}-${day.dateStr}`}
-                      className={`border border-[#9db4d0] p-0 align-top min-w-[120px] ${cellBg}`}
+                      className={`border border-slate-200 p-0 align-top min-w-[120px] ${cellBg}`}
                     >
                       <WeeklyPlanCell
                         category={cat}

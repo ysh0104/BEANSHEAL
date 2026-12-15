@@ -51,9 +51,9 @@ export default function WeeklyPlanCell({
   const cellBg =
     variant === "table"
       ? isSun
-        ? "bg-[#fff5f5]"
+        ? "bg-rose-50/40"
         : isSat
-          ? "bg-[#f0f7ff]"
+          ? "bg-slate-50/70"
           : "bg-white"
       : "bg-white";
 
@@ -83,14 +83,14 @@ export default function WeeklyPlanCell({
           }}
           autoFocus={isEditing && !value}
           rows={value ? 3 : 2}
-          className={`w-full flex-1 min-h-[40px] ${pad} text-[11px] sm:text-xs font-medium leading-relaxed resize-none bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-300 text-slate-800 placeholder:text-slate-400`}
+          className={`w-full flex-1 min-h-[40px] ${pad} text-[11px] sm:text-xs font-medium leading-relaxed resize-none bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500/40 text-slate-800 placeholder:text-slate-400`}
           placeholder={cellSchedules.length ? "추가 메모…" : "메모 입력…"}
         />
       ) : canEdit && cellSchedules.length > 0 ? (
         <button
           type="button"
           onClick={() => onEditCell({ cat: category, dayIdx })}
-          className={`${pad} text-[10px] sm:text-[11px] font-bold text-slate-400 hover:text-indigo-600 text-left cursor-pointer`}
+          className={`${pad} text-[10px] sm:text-[11px] font-bold text-slate-400 hover:text-[#1B5E20] text-left cursor-pointer`}
         >
           + 메모 추가
         </button>
