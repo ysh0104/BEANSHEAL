@@ -963,21 +963,21 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
   const weekEndDay = Math.min(selectedWeek * 7, daysInMonth);
 
   return (
-    <div className="w-full bg-white dark:bg-slate-950 p-2 sm:p-5 rounded-2xl font-sans border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 sm:space-y-4">
+    <div className="w-full bg-white p-2 sm:p-5 rounded-2xl font-sans border border-slate-200 shadow-xs space-y-3 sm:space-y-4">
       {loadingRows && rows.length === 0 && (
         <div className="text-center py-6 text-sm text-slate-500 font-medium">
           사용자관리와 연동된 사원 목록을 불러오는 중…
         </div>
       )}
       {/* 🌟 1. 상단 타이틀 & 글로벌 컨트롤 바 */}
-      <div className="flex flex-col gap-3 bg-slate-50/70 dark:bg-slate-900 p-3 sm:p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
+      <div className="flex flex-col gap-3 bg-slate-50/70 p-3 sm:p-4 rounded-xl border border-slate-200/80">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#1B5E20] flex items-center justify-center text-white font-black text-sm sm:text-base shadow-2xs shrink-0">
               B
             </div>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span>근무스케줄표</span>
                 {readOnly && (
                   <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold border border-slate-200 shrink-0">
@@ -1016,7 +1016,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
             placeholder="사원명 / 부서 검색..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/30 focus:border-[#2E7D32] font-medium"
+            className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/30 focus:border-[#2E7D32] font-medium"
           />
         </div>
 
@@ -1049,7 +1049,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
               <button
                 onClick={() => setIsAddModalOpen(true)}
-                className="px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
+                className="px-3 py-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 cursor-pointer"
               >
                 + 사원 등록
               </button>
@@ -1065,14 +1065,14 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
           <button
             onClick={() => window.print()}
-            className="hidden sm:inline-flex px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
+            className="hidden sm:inline-flex px-3 py-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 cursor-pointer"
           >
             인쇄
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 cursor-pointer"
           >
             엑셀 (CSV)
           </button>
@@ -1102,7 +1102,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
       {/* 🌟 2. 12개 도장 선택 코드 팔레트 */}
       {!readOnly && (!isMobile || showMobileTools) && (
-      <div className="bg-slate-50/80 dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="bg-slate-50/80 text-slate-800 p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center space-x-2">
           <button
             onClick={() => setIsStampMode((prev) => !prev)}
@@ -1166,12 +1166,12 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 if (currentMonth === 1) { setCurrentYear((prev) => prev - 1); setCurrentMonth(12); }
                 else setCurrentMonth((prev) => prev - 1);
               }}
-              className="p-1.5 sm:p-2 bg-white dark:bg-slate-900 hover:bg-slate-100 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition-colors font-bold cursor-pointer"
+              className="p-1.5 sm:p-2 bg-white hover:bg-slate-100 rounded-lg border border-slate-200 text-slate-600 transition-colors font-bold cursor-pointer"
               title="이전 달"
             >
               ◀
             </button>
-            <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight px-1">
+            <h2 className="text-base sm:text-lg font-black text-slate-900 tracking-tight px-1">
               {currentYear}년 {currentMonth}월
             </h2>
             <button
@@ -1179,7 +1179,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 if (currentMonth === 12) { setCurrentYear((prev) => prev + 1); setCurrentMonth(1); }
                 else setCurrentMonth((prev) => prev + 1);
               }}
-              className="p-1.5 sm:p-2 bg-white dark:bg-slate-900 hover:bg-slate-100 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition-colors font-bold cursor-pointer"
+              className="p-1.5 sm:p-2 bg-white hover:bg-slate-100 rounded-lg border border-slate-200 text-slate-600 transition-colors font-bold cursor-pointer"
               title="다음 달"
             >
               ▶
@@ -1187,21 +1187,21 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
           </div>
 
           {viewMode === "주간" && (
-            <div className="flex items-center bg-emerald-50/70 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-slate-700 space-x-2">
+            <div className="flex items-center bg-emerald-50/70 px-3 py-1.5 rounded-lg border border-emerald-200 space-x-2">
               <button
                 onClick={handlePrevWeek}
-                className="w-6 h-6 rounded-md bg-white dark:bg-slate-900 flex items-center justify-center font-black text-[#1B5E20] dark:text-emerald-400 hover:bg-emerald-100 text-xs border border-emerald-200 cursor-pointer"
+                className="w-6 h-6 rounded-md bg-white flex items-center justify-center font-black text-[#1B5E20] hover:bg-emerald-100 text-xs border border-emerald-200 cursor-pointer"
                 title="이전 주차"
               >
                 ◀
               </button>
-              <div className="text-xs font-black text-[#1B5E20] dark:text-emerald-200 flex items-center gap-1">
+              <div className="text-xs font-black text-[#1B5E20] flex items-center gap-1">
                 <span>{selectedWeek}주차</span>
-                <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">({weekStartDay}일~{weekEndDay}일)</span>
+                <span className="text-[10px] text-emerald-700 font-semibold">({weekStartDay}일~{weekEndDay}일)</span>
               </div>
               <button
                 onClick={handleNextWeek}
-                className="w-6 h-6 rounded-md bg-white dark:bg-slate-900 flex items-center justify-center font-black text-[#1B5E20] dark:text-emerald-400 hover:bg-emerald-100 text-xs border border-emerald-200 cursor-pointer"
+                className="w-6 h-6 rounded-md bg-white flex items-center justify-center font-black text-[#1B5E20] hover:bg-emerald-100 text-xs border border-emerald-200 cursor-pointer"
                 title="다음 주차"
               >
                 ▶
@@ -1212,15 +1212,15 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           {/* 부서 필터 칩 */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800/70 p-1 rounded-lg gap-1 text-xs font-bold overflow-x-auto border border-slate-200/70">
+          <div className="flex items-center bg-slate-100 p-1 rounded-lg gap-1 text-xs font-bold overflow-x-auto border border-slate-200/70">
             {departmentList.map((dept) => (
               <button
                 key={dept}
                 onClick={() => setSelectedDeptFilter(dept)}
                 className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
                   selectedDeptFilter === dept
-                    ? "bg-white dark:bg-slate-900 text-[#1B5E20] dark:text-emerald-400 shadow-2xs font-extrabold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                    ? "bg-white text-[#1B5E20] shadow-2xs font-extrabold"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 {dept}
@@ -1229,7 +1229,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
           </div>
 
           {/* 뷰 전환 모드 */}
-          <div className="bg-slate-100 dark:bg-slate-800/70 p-1 rounded-lg flex items-center gap-1 text-xs font-bold border border-slate-200/70">
+          <div className="bg-slate-100 p-1 rounded-lg flex items-center gap-1 text-xs font-bold border border-slate-200/70">
             {(["주간", "월간", "일간"] as const).map((mode) => (
               <button
                 key={mode}
@@ -1237,7 +1237,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 className={`px-3.5 py-1 rounded-md transition-all cursor-pointer ${
                   viewMode === mode
                     ? "bg-[#1B5E20] text-white shadow-2xs font-extrabold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 {mode}
@@ -1260,8 +1260,8 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       )}
 
       {/* 🌟 4. 근무 스케줄 그리드 (모바일·데스크톱 공통, 가로 스크롤) */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium px-3 pt-3 md:hidden">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <p className="text-[10px] text-slate-500 font-medium px-3 pt-3 md:hidden">
           ← 표가 넓습니다. 좌우로 스크롤해 전체 일자를 확인하세요.
         </p>
         <div className="overflow-x-auto scrollbar-thin">
@@ -1270,9 +1270,9 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
             style={{ minWidth: scheduleTableMinWidth }}
           >
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
                 <th
-                  className={`sticky left-0 z-20 bg-slate-50 dark:bg-slate-800 px-3 py-3 border-r border-slate-200 dark:border-slate-700 text-left font-bold ${
+                  className={`sticky left-0 z-20 bg-slate-50 px-3 py-3 border-r border-slate-200 text-left font-bold ${
                     viewMode === "월간" ? "w-[170px] min-w-[170px]" : "w-[130px] min-w-[130px]"
                   }`}
                 >
@@ -1282,7 +1282,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                   </span>
                 </th>
                 <th
-                  className={`sticky z-20 bg-slate-50 dark:bg-slate-800 px-2 py-3 border-r border-slate-200 dark:border-slate-700 font-bold text-[#1B5E20] dark:text-emerald-400 ${
+                  className={`sticky z-20 bg-slate-50 px-2 py-3 border-r border-slate-200 font-bold text-[#1B5E20] ${
                     viewMode === "월간" ? "left-[170px] w-[80px] min-w-[80px]" : "left-[130px] w-[70px] min-w-[70px]"
                   }`}
                 >
@@ -1291,11 +1291,11 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 {visibleDaysHeader.map((d) => (
                   <th
                     key={d.day}
-                    className={`px-1 py-2 border-r border-slate-200 dark:border-slate-700 ${dayColumnMinClass} font-bold ${
+                    className={`px-1 py-2 border-r border-slate-200 ${dayColumnMinClass} font-bold ${
                       d.isSun
-                        ? "text-rose-700 bg-rose-50/70 dark:bg-red-950/30"
+                        ? "text-rose-700 bg-rose-50/70"
                         : d.isSat
-                        ? "text-slate-700 bg-slate-100/80 dark:bg-slate-800/60"
+                        ? "text-slate-700 bg-slate-100/80"
                         : ""
                     }`}
                   >
@@ -1329,20 +1329,20 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                       onDragOver={(e) => !readOnly && handleEmpDragOver(e, idx)}
                       onDrop={() => !readOnly && handleEmpDrop(idx)}
                       onDragEnd={handleEmpDragEnd}
-                      className={`border-b border-slate-100 dark:border-slate-800 transition-all ${
+                      className={`border-b border-slate-100 transition-all ${
                         isBeingDragged
-                          ? "opacity-30 bg-emerald-50/60 dark:bg-emerald-950/40 scale-[0.98] border-dashed border-2 border-emerald-400"
+                          ? "opacity-30 bg-emerald-50/60 scale-[0.98] border-dashed border-2 border-emerald-400"
                           : isTargetOver
-                          ? "bg-emerald-50/90 dark:bg-emerald-950/60 ring-2 ring-[#2E7D32] border-t-2 border-t-[#1B5E20] shadow-md"
+                          ? "bg-emerald-50/90 ring-2 ring-[#2E7D32] border-t-2 border-t-[#1B5E20] shadow-md"
                           : idx % 2 === 1
-                          ? "bg-slate-50/40 dark:bg-slate-900/50"
+                          ? "bg-slate-50/40"
                           : ""
                       }`}
                     >
                       {/* 사원 이름 / 부서 셀 */}
                       <td
-                        className={`sticky left-0 z-10 px-2 py-2 border-r border-slate-200 dark:border-slate-800 text-left font-semibold text-slate-800 dark:text-slate-200 shadow-[2px_0_4px_rgba(0,0,0,0.04)] group ${readOnly ? "cursor-default" : "cursor-grab active:cursor-grabbing"} ${
-                          isTargetOver ? "bg-[#1B5E20] text-white font-bold" : "bg-white dark:bg-slate-900"
+                        className={`sticky left-0 z-10 px-2 py-2 border-r border-slate-200 text-left font-semibold text-slate-800 shadow-[2px_0_4px_rgba(0,0,0,0.04)] group ${readOnly ? "cursor-default" : "cursor-grab active:cursor-grabbing"} ${
+                          isTargetOver ? "bg-[#1B5E20] text-white font-bold" : "bg-white"
                         } ${viewMode === "월간" ? "w-[170px] min-w-[170px]" : "w-[130px] min-w-[130px]"}`}
                         title="마우스로 드래그하여 이동할 사원 위치에 놓으세요."
                       >
@@ -1355,7 +1355,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                               {avatar.initial}
                             </div>
                             <div className="truncate">
-                              <div className="font-bold text-slate-900 dark:text-white text-[12px] leading-tight truncate flex items-center gap-1">
+                              <div className="font-bold text-slate-900 text-[12px] leading-tight truncate flex items-center gap-1">
                                 <span>{emp.name}</span>
                                 {isTargetOver && <span className="text-[10px] bg-white text-[#1B5E20] px-1 rounded font-bold">여기에 이동</span>}
 
@@ -1420,7 +1420,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
                       {/* 월 총근무시간 집계 열 */}
                       <td
-                        className={`sticky ${leftTotalHoursOffset} z-10 bg-white dark:bg-slate-900 px-1 py-2 border-r border-slate-200 dark:border-slate-800 text-center font-bold text-slate-900 dark:text-white tabular-nums shadow-[2px_0_4px_rgba(0,0,0,0.04)] ${
+                        className={`sticky ${leftTotalHoursOffset} z-10 bg-white px-1 py-2 border-r border-slate-200 text-center font-bold text-slate-900 tabular-nums shadow-[2px_0_4px_rgba(0,0,0,0.04)] ${
                           viewMode === "월간" ? "w-[80px] min-w-[80px]" : "w-[70px] min-w-[70px]"
                         }`}
                       >
@@ -1437,7 +1437,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                           <td
                             key={d.day}
                             onClick={() => handleCellClick(emp.id, d.day, emp.name, code)}
-                            className={`p-1 border-r border-slate-100 dark:border-slate-800/80 cursor-pointer hover:ring-2 hover:ring-[#2E7D32]/50 transition-all select-none ${dayColumnMinClass} ${
+                            className={`p-1 border-r border-slate-100 cursor-pointer hover:ring-2 hover:ring-[#2E7D32]/50 transition-all select-none ${dayColumnMinClass} ${
                               d.isSun ? "bg-rose-50/40" : d.isSat ? "bg-slate-50/70" : ""
                             }`}
                           >
@@ -1446,7 +1446,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                                 {code}
                               </div>
                             ) : (
-                              <div className="w-full py-1 text-center text-[10px] text-slate-300 dark:text-slate-700">
+                              <div className="w-full py-1 text-center text-[10px] text-slate-300">
                                 -
                               </div>
                             )}
@@ -1461,35 +1461,35 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
             {/* 스케줄 작성자 전용 실시간 인원 카운트 */}
             <tfoot>
-              <tr className="bg-[#F1F8F4] dark:bg-emerald-950/30 border-t-2 border-slate-200 dark:border-slate-700 font-bold text-[#1B5E20] dark:text-emerald-200">
-                <td className="sticky left-0 z-20 bg-[#E8F5E9] dark:bg-emerald-950 px-3 py-1.5 text-left border-r border-slate-200 dark:border-slate-700 text-[11px]">
+              <tr className="bg-[#F1F8F4] border-t-2 border-slate-200 font-bold text-[#1B5E20]">
+                <td className="sticky left-0 z-20 bg-[#E8F5E9] px-3 py-1.5 text-left border-r border-slate-200 text-[11px]">
                   주간 (A1~A7)
                 </td>
-                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-[#E8F5E9] dark:bg-emerald-950 border-r border-slate-200 dark:border-slate-700`}></td>
+                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-[#E8F5E9] border-r border-slate-200`}></td>
                 {visibleDaysHeader.map((d) => (
-                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 dark:border-slate-700 tabular-nums text-[11px] ${dayColumnMinClass}`}>
+                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 tabular-nums text-[11px] ${dayColumnMinClass}`}>
                     {dailyDistributionMap[d.day]?.dayCount || 0}명
                   </td>
                 ))}
               </tr>
-              <tr className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-700 dark:text-slate-200">
-                <td className="sticky left-0 z-20 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-left border-r border-slate-200 dark:border-slate-700 text-[11px]">
+              <tr className="bg-white border-t border-slate-200 font-bold text-slate-700">
+                <td className="sticky left-0 z-20 bg-slate-50 px-3 py-1.5 text-left border-r border-slate-200 text-[11px]">
                   야간 (A8~)
                 </td>
-                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-slate-50 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700`}></td>
+                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-slate-50 border-r border-slate-200`}></td>
                 {visibleDaysHeader.map((d) => (
-                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 dark:border-slate-700 tabular-nums text-[11px] ${dayColumnMinClass}`}>
+                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 tabular-nums text-[11px] ${dayColumnMinClass}`}>
                     {dailyDistributionMap[d.day]?.nightCount || 0}명
                   </td>
                 ))}
               </tr>
-              <tr className="bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-300">
-                <td className="sticky left-0 z-20 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-left border-r border-slate-200 dark:border-slate-700 text-[11px]">
+              <tr className="bg-slate-50 border-t border-slate-200 font-bold text-slate-600">
+                <td className="sticky left-0 z-20 bg-slate-100 px-3 py-1.5 text-left border-r border-slate-200 text-[11px]">
                   휴무/연차/반차자
                 </td>
-                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-slate-100 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700`}></td>
+                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-slate-100 border-r border-slate-200`}></td>
                 {visibleDaysHeader.map((d) => (
-                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 dark:border-slate-700 tabular-nums text-[11px] ${dayColumnMinClass}`}>
+                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 tabular-nums text-[11px] ${dayColumnMinClass}`}>
                     {dailyDistributionMap[d.day]?.leaveCount || 0}명
                   </td>
                 ))}
@@ -1500,10 +1500,10 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       </div>
 
       {/* 시간표 설명 표 (기본 접힘) */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+      <div className="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b border-slate-100 pb-3">
           <div className="min-w-0">
-            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
               이카운트 근무 코드 &amp; 시간 기준표
             </h3>
             <p className="text-[10px] sm:text-xs text-slate-400 mt-0.5">
@@ -1516,7 +1516,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
           <button
             type="button"
             onClick={() => setShowMasterGrid((prev) => !prev)}
-            className="shrink-0 self-start text-[10px] sm:text-xs font-bold text-[#1B5E20] dark:text-emerald-400 hover:underline cursor-pointer"
+            className="shrink-0 self-start text-[10px] sm:text-xs font-bold text-[#1B5E20] hover:underline cursor-pointer"
           >
             {showMasterGrid ? "표 접기" : "표 펼치기"}
           </button>
@@ -1528,15 +1528,15 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
               ← 표가 넓습니다. 좌우로 스크롤해 전체 계열을 확인하세요.
             </p>
             <div className="overflow-x-auto scrollbar-thin -mx-1 px-1">
-            <table className="min-w-[680px] w-max text-[11px] sm:text-xs text-center border border-slate-300 dark:border-slate-700 border-collapse text-slate-800 dark:text-slate-200">
+            <table className="min-w-[680px] w-max text-[11px] sm:text-xs text-center border border-slate-300 border-collapse text-slate-800">
               <thead>
-                <tr className="bg-slate-100 dark:bg-slate-800 font-bold border-b border-slate-300 dark:border-slate-700">
-                  <th colSpan={2} className="py-2 border-r border-slate-300 dark:border-slate-700">A계열 (9시간)</th>
-                  <th colSpan={2} className="py-2 border-r border-slate-300 dark:border-slate-700">B계열 (10시간)</th>
-                  <th colSpan={2} className="py-2 border-r border-slate-300 dark:border-slate-700">C계열 (11시간)</th>
-                  <th colSpan={2} className="py-2 border-r border-slate-300 dark:border-slate-700">D계열 (12시간)</th>
-                  <th colSpan={2} className="py-2 border-r border-slate-300 dark:border-slate-700">E계열 (13시간)</th>
-                  <th colSpan={2} className="py-2 bg-slate-200 dark:bg-slate-700">휴무/근태 구분</th>
+                <tr className="bg-slate-100 font-bold border-b border-slate-300">
+                  <th colSpan={2} className="py-2 border-r border-slate-300">A계열 (9시간)</th>
+                  <th colSpan={2} className="py-2 border-r border-slate-300">B계열 (10시간)</th>
+                  <th colSpan={2} className="py-2 border-r border-slate-300">C계열 (11시간)</th>
+                  <th colSpan={2} className="py-2 border-r border-slate-300">D계열 (12시간)</th>
+                  <th colSpan={2} className="py-2 border-r border-slate-300">E계열 (13시간)</th>
+                  <th colSpan={2} className="py-2 bg-slate-200">휴무/근태 구분</th>
                 </tr>
               </thead>
               <tbody>
@@ -1549,46 +1549,46 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                   const itemLeave = MASTER_LEGEND_GRID.leaveCodes[i];
 
                   return (
-                    <tr key={i} className="border-b border-slate-200 dark:border-slate-800 tabular-nums">
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemA?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                    <tr key={i} className="border-b border-slate-200 tabular-nums">
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 whitespace-nowrap ${itemA?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemA?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemA?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 whitespace-nowrap ${itemA?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemA?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemB?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 whitespace-nowrap ${itemB?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemB?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemB?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 whitespace-nowrap ${itemB?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemB?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemC?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 whitespace-nowrap ${itemC?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemC?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemC?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 whitespace-nowrap ${itemC?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemC?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemD?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 whitespace-nowrap ${itemD?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemD?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemD?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 whitespace-nowrap ${itemD?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemD?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemE?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 whitespace-nowrap ${itemE?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemE?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemE?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 whitespace-nowrap ${itemE?.highlight ? "bg-amber-50 text-amber-800" : "bg-white"}`}>
                         {itemE?.time || ""}
                       </td>
 
-                      <td className="px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 whitespace-nowrap">
+                      <td className="px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 bg-white whitespace-nowrap">
                         {itemLeave ? <span className={`px-2 py-0.5 rounded text-[11px] ${itemLeave.badge}`}>{itemLeave.code}</span> : ""}
                       </td>
-                      <td className="px-1.5 sm:px-2 py-1.5 font-sans font-bold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 whitespace-nowrap">
+                      <td className="px-1.5 sm:px-2 py-1.5 font-sans font-bold text-slate-800 bg-white whitespace-nowrap">
                         {itemLeave?.name || ""}
                       </td>
                     </tr>
@@ -1604,10 +1604,10 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       {/* 12개 도장 코드 선택 커스텀 모달 */}
       {isStampConfigOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
               <div>
-                <h3 className="font-extrabold text-slate-900 dark:text-white text-sm">
+                <h3 className="font-extrabold text-slate-900 text-sm">
                   퀵 스탬프 팔레트 도장 코드 선택 (최대 12개)
                 </h3>
                 <p className="text-xs text-slate-400">자주 사용하는 12개 코드를 클릭해 팔레트에 등록하세요.</p>
@@ -1628,7 +1628,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                         className={`px-3 py-1.5 rounded-xl font-bold border transition-all text-xs ${
                           isChecked
                             ? "bg-[#1B5E20] text-white border-[#1B5E20] ring-2 ring-emerald-200"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200"
+                            : "bg-slate-100 text-slate-600 border-slate-200"
                         }`}
                       >
                         {isChecked ? `✓ ${cd}` : cd}
@@ -1650,7 +1650,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                         className={`px-3 py-1.5 rounded-xl font-bold border transition-all text-xs ${
                           isChecked
                             ? "bg-[#1B5E20] text-white border-[#1B5E20] ring-2 ring-emerald-200"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200"
+                            : "bg-slate-100 text-slate-600 border-slate-200"
                         }`}
                       >
                         {isChecked ? `✓ ${cd}` : cd}
@@ -1661,7 +1661,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+            <div className="pt-3 border-t border-slate-100 flex justify-end">
               <button
                 onClick={() => setIsStampConfigOpen(false)}
                 className="px-4 py-2 bg-[#1B5E20] hover:bg-[#144718] text-white font-bold rounded-xl text-xs cursor-pointer"
@@ -1676,25 +1676,25 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       {/* 🌟 사원 정보 수정 및 🗑️ 사원 삭제 안내 모달 */}
       {editingEmpInfo && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <form onSubmit={handleSaveEmployeeInfo} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
-            <h3 className="font-bold text-slate-900 dark:text-white text-base">사원 정보 수정</h3>
+          <form onSubmit={handleSaveEmployeeInfo} className="bg-white border border-slate-200 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+            <h3 className="font-bold text-slate-900 text-base">사원 정보 수정</h3>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">사원 성명</label>
+                <label className="font-bold text-slate-700 block mb-1">사원 성명</label>
                 <input
                   type="text"
                   required
                   value={editEmpName}
                   onChange={(e) => setEditEmpName(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-slate-900 font-bold"
                 />
               </div>
               <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">소속 부서 / 팀</label>
+                <label className="font-bold text-slate-700 block mb-1">소속 부서 / 팀</label>
                 <select
                   value={editEmpGroup}
                   onChange={(e) => setEditEmpGroup(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-slate-900 font-bold"
                 >
                   {SCHEDULE_GROUP_OPTIONS.map((g) => (
                     <option key={g} value={g}>{g}</option>
@@ -1737,26 +1737,26 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       {/* 새 사원 등록 모달 */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <form onSubmit={handleCreateEmployee} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
-            <h3 className="font-bold text-slate-900 dark:text-white text-base">+ 새 사원 등록</h3>
+          <form onSubmit={handleCreateEmployee} className="bg-white border border-slate-200 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+            <h3 className="font-bold text-slate-900 text-base">+ 새 사원 등록</h3>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">사원 성명</label>
+                <label className="font-bold text-slate-700 block mb-1">사원 성명</label>
                 <input
                   type="text"
                   required
                   placeholder="예: 홍길동"
                   value={newEmpName}
                   onChange={(e) => setNewEmpName(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-slate-900"
                 />
               </div>
               <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">소속 부서 / 팀</label>
+                <label className="font-bold text-slate-700 block mb-1">소속 부서 / 팀</label>
                 <select
                   value={newEmpGroup}
                   onChange={(e) => setNewEmpGroup(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-slate-900 font-bold"
                 >
                   {SCHEDULE_GROUP_OPTIONS.map((g) => (
                     <option key={g} value={g}>{g}</option>
@@ -1785,10 +1785,10 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
       {isDeleteDataOpen && (
         <div className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex justify-between items-start border-b border-slate-100 pb-3">
               <div>
-                <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+                <h3 className="font-extrabold text-slate-900 text-base">
                   근무표 데이터 삭제
                 </h3>
                 <p className="text-[11px] text-slate-500 font-medium mt-1">
@@ -1804,8 +1804,8 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 ✕
               </button>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-              현재 화면은 <span className="font-extrabold text-slate-900 dark:text-white">{yearMonthKey}</span> 입니다.
+            <p className="text-xs text-slate-600 font-medium leading-relaxed">
+              현재 화면은 <span className="font-extrabold text-slate-900">{yearMonthKey}</span> 입니다.
               엑셀로 올린 내용까지 포함해 선택한 범위의 스케줄 데이터가 삭제됩니다.
             </p>
             <div className="flex flex-col gap-2">
@@ -1841,10 +1841,10 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       {/* 엑셀 근무시간표 업로드 미리보기 */}
       {excelImport && (
         <div className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 max-w-lg w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 max-w-lg w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-start border-b border-slate-100 pb-3">
               <div>
-                <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+                <h3 className="font-extrabold text-slate-900 text-base">
                   엑셀 근무시간표 반영
                 </h3>
                 <p className="text-[11px] text-slate-500 font-medium mt-0.5 truncate max-w-[280px]">
@@ -1860,8 +1860,8 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
               </button>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3 text-xs space-y-1.5 border border-slate-100 dark:border-slate-800">
-              <div className="font-bold text-slate-700 dark:text-slate-200">
+            <div className="bg-slate-50 rounded-xl p-3 text-xs space-y-1.5 border border-slate-100">
+              <div className="font-bold text-slate-700">
                 인식된 월: {excelImport.months.map((m) => `${m.month}월(${m.employees.length}명)`).join(", ")}
               </div>
               {excelImport.skippedSheets.length > 0 && (
@@ -1883,7 +1883,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                   addUnmatchedAsNew: false,
                 });
                 return (
-                  <div className="space-y-1 pt-1 border-t border-slate-200 dark:border-slate-700">
+                  <div className="space-y-1 pt-1 border-t border-slate-200">
                     <div className="text-emerald-700 font-bold">
                       {yearMonthKey} 미리보기 · 매칭 {preview.matchedNames.length}명
                     </div>
@@ -1903,7 +1903,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
             </div>
 
             <div className="space-y-2 text-xs">
-              <label className="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+              <label className="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
                 <input
                   type="radio"
                   name="excelApplyMode"
@@ -1912,7 +1912,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 />
                 엑셀 전체 월 저장 ({excelImport.months.length}개월)
               </label>
-              <label className="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+              <label className="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
                 <input
                   type="radio"
                   name="excelApplyMode"
@@ -1921,7 +1921,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 />
                 현재 월만 ({yearMonthKey})
               </label>
-              <label className="flex items-center gap-2 font-medium text-slate-600 dark:text-slate-300 cursor-pointer pt-1">
+              <label className="flex items-center gap-2 font-medium text-slate-600 cursor-pointer pt-1">
                 <input
                   type="checkbox"
                   checked={excelAddUnmatched}
@@ -1955,9 +1955,9 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       {/* 패턴 적용 팝업 모달 */}
       {patternModalEmp && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <h3 className="font-extrabold text-slate-900 text-base">
                 스케줄 패턴 템플릿: <span className="text-blue-600">{patternModalEmp.name}</span>
               </h3>
               <button onClick={() => setPatternModalEmp(null)} className="text-slate-400 font-bold">✕</button>
@@ -1965,28 +1965,28 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
             <div className="space-y-2 text-xs">
               <button
                 onClick={() => applyPresetPattern(patternModalEmp.id, "day5")}
-                className="w-full p-3 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 text-left font-bold text-slate-800 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center"
+                className="w-full p-3 bg-slate-50 hover:bg-blue-50 text-left font-bold text-slate-800 rounded-xl border border-slate-200 flex justify-between items-center"
               >
                 <span>☀️ 평일 주간 (월~금 A4 09-18, 주말 BE)</span>
                 <span className="text-blue-600 font-extrabold">적용 ➔</span>
               </button>
               <button
                 onClick={() => applyPresetPattern(patternModalEmp.id, "night5")}
-                className="w-full p-3 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 text-left font-bold text-slate-800 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center"
+                className="w-full p-3 bg-slate-50 hover:bg-indigo-50 text-left font-bold text-slate-800 rounded-xl border border-slate-200 flex justify-between items-center"
               >
                 <span>🌙 평일 석근 (월~금 A8 13-22, 주말 BE)</span>
                 <span className="text-indigo-600 font-extrabold">적용 ➔</span>
               </button>
               <button
                 onClick={() => applyPresetPattern(patternModalEmp.id, "shift2")}
-                className="w-full p-3 bg-slate-50 dark:bg-slate-800 hover:bg-purple-50 text-left font-bold text-slate-800 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center"
+                className="w-full p-3 bg-slate-50 hover:bg-purple-50 text-left font-bold text-slate-800 rounded-xl border border-slate-200 flex justify-between items-center"
               >
                 <span>🔄 2교대 교대조 (1주 A1 조근, 2주 A8 석근)</span>
                 <span className="text-purple-600 font-extrabold">적용 ➔</span>
               </button>
               <button
                 onClick={() => applyPresetPattern(patternModalEmp.id, "day4_leave1")}
-                className="w-full p-3 bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 text-left font-bold text-slate-800 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center"
+                className="w-full p-3 bg-slate-50 hover:bg-emerald-50 text-left font-bold text-slate-800 rounded-xl border border-slate-200 flex justify-between items-center"
               >
                 <span>🌴 주4일 근무 (월~목 A4, 금요일 AL 연차)</span>
                 <span className="text-emerald-600 font-extrabold">적용 ➔</span>
@@ -2005,11 +2005,11 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       {/* 셀 편집 모달 */}
       {editingCell && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 max-w-sm w-full shadow-2xl space-y-4 animate-in fade-in zoom-in duration-150">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 max-w-sm w-full shadow-2xl space-y-4 animate-in fade-in zoom-in duration-150">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                  근무 코드 변경: <span className="text-blue-600 dark:text-blue-400">{editingCell.empName}</span>
+                <h3 className="font-bold text-slate-900 text-sm">
+                  근무 코드 변경: <span className="text-blue-600">{editingCell.empName}</span>
                 </h3>
                 <p className="text-xs text-slate-400">
                   {currentMonth}월 {editingCell.day}일 근무 상태
@@ -2059,10 +2059,10 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+            <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
               <button
                 onClick={() => { updateCellValue(editingCell.empId, editingCell.day, ""); setEditingCell(null); }}
-                className="w-full py-2 text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 rounded-xl transition-all"
+                className="w-full py-2 text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 rounded-xl transition-all"
               >
                 셀 초기화
               </button>
