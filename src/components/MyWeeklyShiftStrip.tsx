@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getWorkSchedule, type ScheduleEmployeeRow } from "@/app/actions/workScheduleActions";
 import { getShiftInfo } from "@/components/WorkScheduleTable";
 import { normalizePersonName } from "@/lib/departmentNormalize";
-import { dayOfWeekShort, daysAroundToday } from "@/lib/weeklyPlan";
+import { dayOfWeekShort, getMondayOfDate, weekDaysFromMonday } from "@/lib/weeklyPlan";
 
 function workScheduleCacheKey(yearMonth: string) {
   return `beansheal_work_schedule_${yearMonth}`;
@@ -65,7 +65,7 @@ export default function MyWeeklyShiftStrip({ userName, userId }: Props) {
   const [loading, setLoading] = useState(true);
 
   const now = useMemo(() => new Date(), []);
-  const days = useMemo(() => daysAroundToday(3, 4, now), [now]);
+  const days = useMemo(() => weekDaysFromMonday(getMondayOfDate(now)), [now]);
   const yearMonthKeys = useMemo(
     () => [...new Set(days.map((day) => yearMonthFromDateStr(day.dateStr)))],
     [days]
@@ -142,7 +142,7 @@ export default function MyWeeklyShiftStrip({ userName, userId }: Props) {
         </div>
         <a
           href="#work-schedule-dashboard"
-          className="shrink-0 text-[10px] font-bold text-blue-600 hover:text-blue-800 px-2 py-1 rounded-lg hover:bg-blue-50"
+          className="shrink-0 text-[10px] font-bold text-[#1B5E20] hover:text-[#144718] px-2 py-1 rounded-lg hover:bg-emerald-50"
         >
           전체표 →
         </a>
@@ -157,13 +157,13 @@ export default function MyWeeklyShiftStrip({ userName, userId }: Props) {
           </p>
           <a
             href="#work-schedule-dashboard"
-            className="inline-block mt-1 text-[10px] font-bold text-blue-600 hover:text-blue-800"
+            className="inline-block mt-1 text-[10px] font-bold text-[#1B5E20] hover:text-[#144718]"
           >
             근무스케줄표에서 확인 →
           </a>
         </div>
       ) : (
-        <div className="grid grid-cols-8 gap-1 p-2">
+        <div className="grid grid-cols-7 gap-1.5 p-2.5">
           {days.map((day) => {
             const isToday = day.dateStr === todayStr;
             const code = getShiftCode(day);
@@ -178,16 +178,18 @@ export default function MyWeeklyShiftStrip({ userName, userId }: Props) {
                 key={day.dateStr}
                 className={`rounded-lg border p-1.5 text-center min-w-0 ${
                   isToday
-                    ? "border-blue-400 bg-blue-50 ring-1 ring-blue-200"
+                    ? "border-[#2E7D32] bg-emerald-50/70 ring-1 ring-emerald-200"
                     : isSun
-                      ? "border-red-100 bg-red-50/50"
+                      ? "border-rose-200 bg-rose-50/50"
                       : isSat
-                        ? "border-indigo-100 bg-indigo-50/50"
-                        : "border-slate-100 bg-slate-50/50"
+                        ? "border-slate-200 bg-slate-50/80"
+                        : "border-slate-200/80 bg-white"
                 }`}
               >
-                <div className="text-[9px] font-bold text-slate-500">{dayOfWeekShort(day.dateStr)}</div>
-                <div className={`text-[11px] font-black ${isToday ? "text-blue-700" : "text-slate-800"}`}>
+                <div className={`text-[9px] font-bold ${isSun ? "text-rose-600" : isToday ? "text-[#1B5E20]" : "text-slate-500"}`}>
+                  {dayOfWeekShort(day.dateStr)}
+                </div>
+                <div className={`text-[11px] font-black ${isToday ? "text-[#1B5E20]" : isSun ? "text-rose-700" : "text-slate-800"}`}>
                   {day.day}
                 </div>
                 {code ? (

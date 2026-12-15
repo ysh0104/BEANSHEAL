@@ -285,11 +285,7 @@ export default function WeeklyPlanView({
         })}
       </div>
 
-      <div
-        className={`hidden md:block border border-slate-200 rounded-xl overflow-x-auto overflow-y-auto shadow-2xs ${
-          embedded ? "flex-1 min-h-0" : ""
-        }`}
-      >
+      <div className="hidden md:block border border-slate-200 rounded-xl overflow-x-auto overflow-y-auto shadow-2xs">
         <table className="w-full min-w-[880px] border-collapse text-left">
           <thead>
             <tr className="bg-[#1B5E20] text-white">

@@ -73,7 +73,7 @@ const ROW_HEIGHT_SNAP = 40; // 40px 단위 세로 스냅
 const DEFAULT_WIDGET_CONFIGS: Array<{ id: string; title: string; widthPct: number; heightPx: number }> = [
   { id: "calendar", title: "월간 생산 계획표", widthPct: 65, heightPx: 780 },
   { id: "memo", title: "실시간 특이사항 & 메모", widthPct: 32, heightPx: 780 },
-  { id: "weekly_plan", title: "BEANSHEAL 주간계획표", widthPct: 100, heightPx: 720 },
+  { id: "weekly_plan", title: "BEANSHEAL 주간계획표", widthPct: 100, heightPx: 540 },
 ];
 
 function readLocalJsonArray(key: string): any[] {
