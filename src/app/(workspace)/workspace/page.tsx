@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState, useRef, useCallback } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useAuth } from "@/context/AuthContext";
 import { BRAND } from "@/lib/branding";
@@ -276,6 +277,7 @@ export default function Home() {
   const [calibrationAlertStats, setCalibrationAlertStats] = useState({ overdue: 0, upcoming: 0 });
   const [healthCheckAlertStats, setHealthCheckAlertStats] = useState({ overdue: 0, upcoming: 0 });
   const [lowStockAlertStats, setLowStockAlertStats] = useState<{ count: number; items: any[] }>({ count: 0, items: [] });
+  const [pendingInquiryCount, setPendingInquiryCount] = useState(0);
 
   useEffect(() => {
     const calcHcStats = (items: HealthCheckItem[]) => {
@@ -334,6 +336,21 @@ export default function Home() {
       } catch {
         setCalibrationAlertStats(calcCalStats(DEFAULT_CALIBRATION_ITEMS));
       }
+
+      const loadPendingInquiries = () => {
+        try {
+          const raw = localStorage.getItem("beansheal_admin_inquiries") || localStorage.getItem("beansheal_custom_inquiries");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              setPendingInquiryCount(parsed.filter((item: any) => item?.status === "대기중").length);
+              return;
+            }
+          }
+        } catch {}
+        setPendingInquiryCount(0);
+      };
+      loadPendingInquiries();
     } else {
       setHealthCheckAlertStats(calcHcStats(DEFAULT_HEALTH_CHECK_ITEMS));
       setCalibrationAlertStats(calcCalStats(DEFAULT_CALIBRATION_ITEMS));
@@ -1163,7 +1180,7 @@ export default function Home() {
         <div className="min-w-0">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight flex flex-wrap items-center gap-2">
             <span>{BRAND.workspace}</span>
-            <span className="text-xs bg-blue-100 text-blue-800 font-extrabold px-2.5 py-0.5 rounded border border-blue-200">ERP 그리드 커스텀</span>
+            <span className="text-xs bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded border border-slate-200">ERP 그리드 커스텀</span>
           </h2>
           <p className="text-sm text-gray-500 mt-1 hidden sm:block">상단 <strong>⣿ 핸들</strong>로 순서를 변경하고, 우측 하단 <strong>⤡ 코너</strong>를 끌어 가로/세로 크기를 커스텀하세요.</p>
         </div>
@@ -1192,104 +1209,178 @@ export default function Home() {
         </div>
       </div>
 
-      {/* 1. GMP 기기 검·교정 자동 알림 바너 */}
-      {(calibrationAlertStats.overdue > 0 || calibrationAlertStats.upcoming > 0) && (
-        <div className="bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs animate-fadeIn mb-3">
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping shrink-0" />
-            <div>
-              <div className="text-xs font-extrabold text-amber-900 flex items-center gap-2">
-                <span>GMP 기기 검·교정 점검 알림</span>
-                {calibrationAlertStats.overdue > 0 && (
-                  <span className="bg-red-600 text-white text-[10px] px-2 py-0.2 rounded font-bold">
-                    기한 경과 {calibrationAlertStats.overdue}건
-                  </span>
-                )}
-                {calibrationAlertStats.upcoming > 0 && (
-                  <span className="bg-amber-600 text-white text-[10px] px-2 py-0.2 rounded font-bold">
-                    30일 이내 임박 {calibrationAlertStats.upcoming}건
-                  </span>
-                )}
+      {/* 오늘의 운영 알림 · 리스크 요약 바 (강조가 필요한 항목만 색상 표시) */}
+      {(() => {
+        const calTotal = calibrationAlertStats.overdue + calibrationAlertStats.upcoming;
+        const calHasOverdue = calibrationAlertStats.overdue > 0;
+        const hcTotal = healthCheckAlertStats.overdue + healthCheckAlertStats.upcoming;
+        const hcHasOverdue = healthCheckAlertStats.overdue > 0;
+        const lowCount = lowStockAlertStats.count;
+
+        return (
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+            {/* 1. 안전재고 미달 */}
+            <Link
+              href="/inventory?filter=low_stock"
+              className={`group rounded-xl border bg-white p-3.5 transition-all flex items-center justify-between gap-3 ${
+                lowCount > 0
+                  ? "border-amber-200 hover:border-amber-300 shadow-2xs"
+                  : "border-slate-200 hover:border-slate-300"
+              }`}
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${lowCount > 0 ? "bg-amber-500" : "bg-slate-300"}`} />
+                  <span className="text-xs font-bold text-slate-600">안전재고 미달</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1 truncate">
+                  {lowCount > 0
+                    ? `${lowStockAlertStats.items.slice(0, 2).map((i) => i.prod_nm).join(", ")}${lowCount > 2 ? ` 외 ${lowCount - 2}건` : ""}`
+                    : "전 품목 안전재고 유지"}
+                </p>
               </div>
-              <p className="text-[11px] text-amber-800 mt-0.5 font-medium">
-                검교정 기한이 지나거나 30일 이내 예정된 실험/생산 기기가 존재합니다. 검교정 대장을 확인하십시오.
-              </p>
-            </div>
-          </div>
-
-          <a
-            href="/audit?tab=calibration"
-            className="shrink-0 bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
-          >
-            <span>기기 검·교정 대장 이동</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-      )}
-
-      {/* 2. 작업자 건강진단결과서 (보건증) 만료 및 재검진 알림 바너 (GMP 기기 알람 밑에 노출) */}
-      {(healthCheckAlertStats.overdue > 0 || healthCheckAlertStats.upcoming > 0) && (
-        <div className="bg-rose-50 border border-rose-300 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs animate-fadeIn mb-3">
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping shrink-0" />
-            <div>
-              <div className="text-xs font-extrabold text-rose-950 flex items-center gap-2">
-                <span>작업자 건강진단결과서(보건증) 만료 및 재검진 알림</span>
-                {healthCheckAlertStats.overdue > 0 && (
-                  <span className="bg-rose-600 text-white text-[10px] px-2 py-0.2 rounded font-bold">
-                    기한 만료 {healthCheckAlertStats.overdue}명
+              <div className="shrink-0 flex items-center gap-2">
+                {lowCount > 0 ? (
+                  <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold tabular-nums">
+                    {lowCount}건
                   </span>
+                ) : (
+                  <span className="text-xs font-semibold text-slate-400">정상</span>
                 )}
-                {healthCheckAlertStats.upcoming > 0 && (
-                  <span className="bg-amber-600 text-white text-[10px] px-2 py-0.2 rounded font-bold">
-                    2주(14일) 이내 임박 {healthCheckAlertStats.upcoming}명
+                <span className="text-slate-300 group-hover:text-slate-500 text-xs">&rarr;</span>
+              </div>
+            </Link>
+
+            {/* 2. GMP 기기 검·교정 */}
+            <Link
+              href="/audit?tab=calibration"
+              className={`group rounded-xl border bg-white p-3.5 transition-all flex items-center justify-between gap-3 ${
+                calHasOverdue
+                  ? "border-rose-200 hover:border-rose-300 shadow-2xs"
+                  : calTotal > 0
+                  ? "border-amber-200 hover:border-amber-300 shadow-2xs"
+                  : "border-slate-200 hover:border-slate-300"
+              }`}
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      calHasOverdue ? "bg-rose-500" : calTotal > 0 ? "bg-amber-500" : "bg-slate-300"
+                    }`}
+                  />
+                  <span className="text-xs font-bold text-slate-600">GMP 기기 검·교정</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1 truncate">
+                  {calTotal > 0
+                    ? [
+                        calibrationAlertStats.overdue > 0 ? `경과 ${calibrationAlertStats.overdue}건` : null,
+                        calibrationAlertStats.upcoming > 0 ? `30일 이내 ${calibrationAlertStats.upcoming}건` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : "검·교정 일정 정상"}
+                </p>
+              </div>
+              <div className="shrink-0 flex items-center gap-2">
+                {calHasOverdue ? (
+                  <span className="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold tabular-nums">
+                    경과 {calibrationAlertStats.overdue}
                   </span>
+                ) : calTotal > 0 ? (
+                  <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold tabular-nums">
+                    임박 {calibrationAlertStats.upcoming}
+                  </span>
+                ) : (
+                  <span className="text-xs font-semibold text-slate-400">정상</span>
                 )}
+                <span className="text-slate-300 group-hover:text-slate-500 text-xs">&rarr;</span>
               </div>
-              <p className="text-[11px] text-rose-800 mt-0.5 font-medium">
-                보건증 기한이 지났거나 2주(14일) 이내 재검진이 예정된 작업자가 존재합니다. 대장을 확인하십시오.
-              </p>
-            </div>
-          </div>
+            </Link>
 
-          <a
-            href="/audit?tab=health"
-            className="shrink-0 bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
-          >
-            <span>보건증 관리대장 이동</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-      )}
-
-      {/* 3. 원자재 및 부자재 안전재고 부족 및 조기 발주 알림 바너 */}
-      {lowStockAlertStats.count > 0 && (
-        <div className="bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs animate-fadeIn mb-3">
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-600 animate-ping shrink-0" />
-            <div>
-              <div className="text-xs font-extrabold text-amber-950 flex items-center gap-2">
-                <span>원자재 및 부자재 안전재고 부족 및 조기 발주 알림</span>
-                <span className="bg-amber-600 text-white text-[10px] px-2 py-0.2 rounded font-bold">
-                  안전재고 미달 {lowStockAlertStats.count}건
-                </span>
+            {/* 3. 작업자 보건증 */}
+            <Link
+              href="/audit?tab=health"
+              className={`group rounded-xl border bg-white p-3.5 transition-all flex items-center justify-between gap-3 ${
+                hcHasOverdue
+                  ? "border-rose-200 hover:border-rose-300 shadow-2xs"
+                  : hcTotal > 0
+                  ? "border-amber-200 hover:border-amber-300 shadow-2xs"
+                  : "border-slate-200 hover:border-slate-300"
+              }`}
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      hcHasOverdue ? "bg-rose-500" : hcTotal > 0 ? "bg-amber-500" : "bg-slate-300"
+                    }`}
+                  />
+                  <span className="text-xs font-bold text-slate-600">작업자 보건증</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1 truncate">
+                  {hcTotal > 0
+                    ? [
+                        healthCheckAlertStats.overdue > 0 ? `만료 ${healthCheckAlertStats.overdue}명` : null,
+                        healthCheckAlertStats.upcoming > 0 ? `14일 이내 ${healthCheckAlertStats.upcoming}명` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : "전원 유효기간 정상"}
+                </p>
               </div>
-              <p className="text-[11px] text-amber-800 mt-0.5 font-medium">
-                {lowStockAlertStats.items.slice(0, 3).map(i => `${i.prod_nm}(현재 ${i.total_qty} / 기준 ${i.min_qty})`).join(", ")}
-                {lowStockAlertStats.count > 3 && ` 외 ${lowStockAlertStats.count - 3}건`} 품목이 안전재고 기준에 미달했습니다. 조기 발주를 실행하십시오.
-              </p>
-            </div>
-          </div>
+              <div className="shrink-0 flex items-center gap-2">
+                {hcHasOverdue ? (
+                  <span className="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold tabular-nums">
+                    만료 {healthCheckAlertStats.overdue}
+                  </span>
+                ) : hcTotal > 0 ? (
+                  <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold tabular-nums">
+                    임박 {healthCheckAlertStats.upcoming}
+                  </span>
+                ) : (
+                  <span className="text-xs font-semibold text-slate-400">정상</span>
+                )}
+                <span className="text-slate-300 group-hover:text-slate-500 text-xs">&rarr;</span>
+              </div>
+            </Link>
 
-          <a
-            href="/inventory?filter=low_stock"
-            className="shrink-0 bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
-          >
-            <span>미달 품목 발주 확인</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-      )}
+            {/* 4. 미답변 고객 문의 */}
+            <Link
+              href="/admin/cms?tab=inquiries"
+              className={`group rounded-xl border bg-white p-3.5 transition-all flex items-center justify-between gap-3 ${
+                pendingInquiryCount > 0
+                  ? "border-emerald-200 hover:border-emerald-300 shadow-2xs"
+                  : "border-slate-200 hover:border-slate-300"
+              }`}
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      pendingInquiryCount > 0 ? "bg-emerald-600" : "bg-slate-300"
+                    }`}
+                  />
+                  <span className="text-xs font-bold text-slate-600">고객 견적 문의</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1 truncate">
+                  {pendingInquiryCount > 0 ? "답변 대기 중인 문의가 있습니다" : "미답변 문의 없음"}
+                </p>
+              </div>
+              <div className="shrink-0 flex items-center gap-2">
+                {pendingInquiryCount > 0 ? (
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold tabular-nums">
+                    대기 {pendingInquiryCount}건
+                  </span>
+                ) : (
+                  <span className="text-xs font-semibold text-slate-400">없음</span>
+                )}
+                <span className="text-slate-300 group-hover:text-slate-500 text-xs">&rarr;</span>
+              </div>
+            </Link>
+          </div>
+        );
+      })()}
 
       <MyWeeklyShiftStrip userName={user?.name} userId={user?.id} />
 
