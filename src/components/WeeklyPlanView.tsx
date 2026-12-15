@@ -315,7 +315,7 @@ export default function WeeklyPlanView({
           <tbody>
             {CATEGORIES.map((cat) => (
               <tr key={cat}>
-                <td className="sticky left-0 z-10 border border-slate-200 bg-[#F1F8F4] text-[#1B5E20] text-center text-xs sm:text-sm font-extrabold align-middle px-1.5 sm:px-2 py-3 shadow-[2px_0_4px_rgba(0,0,0,0.04)]">
+                <td className="sticky left-0 z-10 border border-emerald-900/30 bg-[#1B5E20] text-white text-center text-xs sm:text-sm font-extrabold align-middle px-1.5 sm:px-2 py-3 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                   {cat}
                 </td>
                 {days.map((day, idx) => {

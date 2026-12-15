@@ -34,7 +34,7 @@ export type ShiftCodeInfo = {
 };
 
 export const SHIFT_CODES: Record<string, ShiftCodeInfo> = {
-  BE: { code: "BE", name: "휴무", hours: "-", category: "leave", badgeClass: "bg-[#18181B] text-white font-bold", workHours: 0 },
+  BE: { code: "BE", name: "휴무", hours: "-", category: "leave", badgeClass: "bg-slate-200/90 text-slate-700 font-bold border border-slate-300", workHours: 0 },
   ML: { code: "ML", name: "월차", hours: "-", category: "leave", badgeClass: "bg-[#E6F4EA] text-[#137333] font-bold border border-[#A8DADC]", workHours: 0 },
   AL: { code: "AL", name: "연차", hours: "-", category: "leave", badgeClass: "bg-[#DCFCE7] text-[#15803D] font-bold border border-[#86EFAC]", workHours: 0 },
   MO: { code: "MO", name: "오전반차", hours: "-", category: "leave", badgeClass: "bg-[#FEF3C7] text-[#92400E] font-bold border border-[#FDE68A]", workHours: 4 },
@@ -132,7 +132,7 @@ export const MASTER_LEGEND_GRID = {
     { code: "E13", time: "18:00~07:00", highlight: false },
   ],
   leaveCodes: [
-    { code: "BE", name: "휴무", badge: "bg-[#18181B] text-white font-bold" },
+    { code: "BE", name: "휴무", badge: "bg-slate-200/90 text-slate-700 font-bold border border-slate-300" },
     { code: "ML", name: "월차", badge: "bg-[#E6F4EA] text-[#137333] font-bold border border-[#A8DADC]" },
     { code: "AL", name: "연차", badge: "bg-[#DCFCE7] text-[#15803D] font-bold border border-[#86EFAC]" },
     { code: "MO", name: "오전반차", badge: "bg-[#FEF3C7] text-[#92400E] font-bold border border-[#FDE68A]" },
@@ -186,12 +186,12 @@ function getAvatarBadge(name: string) {
   const charCode = name.charCodeAt(0);
   const colorIndex = charCode % 6;
   const avatarColors = [
-    "bg-[#DBEAFE] text-[#1E40AF]",
-    "bg-[#CFFAFE] text-[#0891B2]",
-    "bg-[#E0E7FF] text-[#3730A3]",
-    "bg-[#F3E8FF] text-[#6B21A8]",
-    "bg-[#CCFBF1] text-[#0F766E]",
-    "bg-[#FEF3C7] text-[#92400E]",
+    "bg-[#E8F5E9] text-[#1B5E20]",
+    "bg-slate-100 text-slate-700",
+    "bg-[#F1F8F4] text-[#2E7D32]",
+    "bg-slate-100 text-slate-600",
+    "bg-[#E8F5E9] text-[#1B5E20]",
+    "bg-slate-100 text-slate-700",
   ];
   return { initial, colorClass: avatarColors[colorIndex] };
 }
@@ -620,7 +620,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
   const handleDeleteEmployee = async (empId: string, empName: string) => {
     if (readOnly) return;
     const isConfirmed = confirm(
-      `⚠️ [사원 삭제 확인]\n\n'${empName}' 사원을 스케줄표에서 제외하시겠습니까?\n\n(사용자관리 목록에는 유지되며, [스케줄 저장] 시 반영됩니다.)`
+      `[사원 삭제 확인]\n\n'${empName}' 사원을 스케줄표에서 제외하시겠습니까?\n\n(사용자관리 목록에는 유지되며, [스케줄 저장] 시 반영됩니다.)`
     );
     if (!isConfirmed) return;
 
@@ -1331,24 +1331,24 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                       onDragEnd={handleEmpDragEnd}
                       className={`border-b border-slate-100 dark:border-slate-800 transition-all ${
                         isBeingDragged
-                          ? "opacity-30 bg-blue-100/50 dark:bg-blue-950/50 scale-[0.98] border-dashed border-2 border-blue-400"
+                          ? "opacity-30 bg-emerald-50/60 dark:bg-emerald-950/40 scale-[0.98] border-dashed border-2 border-emerald-400"
                           : isTargetOver
-                          ? "bg-blue-200/90 dark:bg-blue-900/90 ring-4 ring-blue-600 border-t-4 border-t-blue-600 shadow-xl"
+                          ? "bg-emerald-50/90 dark:bg-emerald-950/60 ring-2 ring-[#2E7D32] border-t-2 border-t-[#1B5E20] shadow-md"
                           : idx % 2 === 1
-                          ? "bg-[#FAFAFA] dark:bg-slate-900/50"
+                          ? "bg-slate-50/40 dark:bg-slate-900/50"
                           : ""
                       }`}
                     >
-                      {/* 🌟 사원 이름 / 부서 셀 (드래그 타겟 하이라이트 인디케이터 포함) */}
+                      {/* 사원 이름 / 부서 셀 */}
                       <td
-                        className={`sticky left-0 z-10 px-2 py-2 border-r border-slate-200 dark:border-slate-800 text-left font-semibold text-slate-800 dark:text-slate-200 shadow-[2px_0_4px_rgba(0,0,0,0.06)] group ${readOnly ? "cursor-default" : "cursor-grab active:cursor-grabbing"} ${
-                          isTargetOver ? "bg-blue-600 text-white font-black" : "bg-white dark:bg-slate-900"
+                        className={`sticky left-0 z-10 px-2 py-2 border-r border-slate-200 dark:border-slate-800 text-left font-semibold text-slate-800 dark:text-slate-200 shadow-[2px_0_4px_rgba(0,0,0,0.04)] group ${readOnly ? "cursor-default" : "cursor-grab active:cursor-grabbing"} ${
+                          isTargetOver ? "bg-[#1B5E20] text-white font-bold" : "bg-white dark:bg-slate-900"
                         } ${viewMode === "월간" ? "w-[170px] min-w-[170px]" : "w-[130px] min-w-[130px]"}`}
                         title="마우스로 드래그하여 이동할 사원 위치에 놓으세요."
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-1.5 truncate">
-                            <span className="text-slate-300 group-hover:text-blue-600 text-[11px] font-mono cursor-grab font-black">
+                            <span className="text-slate-300 group-hover:text-[#1B5E20] text-[11px] cursor-grab font-bold">
                               ⋮⋮
                             </span>
                             <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${avatar.colorClass}`}>
@@ -1357,7 +1357,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                             <div className="truncate">
                               <div className="font-bold text-slate-900 dark:text-white text-[12px] leading-tight truncate flex items-center gap-1">
                                 <span>{emp.name}</span>
-                                {isTargetOver && <span className="text-[10px] bg-white text-blue-700 px-1 rounded font-black">📥 여기에 이동</span>}
+                                {isTargetOver && <span className="text-[10px] bg-white text-[#1B5E20] px-1 rounded font-bold">여기에 이동</span>}
 
                                 {!readOnly && (
                                   <>
@@ -1368,20 +1368,20 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                                         setEditEmpName(emp.name);
                                         setEditEmpGroup(emp.group);
                                       }}
-                                      className="text-slate-400 hover:text-blue-600 opacity-60 group-hover:opacity-100 text-[10px]"
+                                      className="text-slate-400 hover:text-[#1B5E20] opacity-60 group-hover:opacity-100 text-[10px] font-semibold cursor-pointer"
                                       title="사원 이름/부서 수정"
                                     >
-                                      ✏️
+                                      수정
                                     </button>
                                     <button
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         handleDeleteEmployee(emp.id, emp.name);
                                       }}
-                                      className="text-slate-400 hover:text-red-600 opacity-60 group-hover:opacity-100 text-[10px]"
+                                      className="text-slate-400 hover:text-rose-600 opacity-60 group-hover:opacity-100 text-[10px] font-semibold cursor-pointer"
                                       title="사원 삭제"
                                     >
-                                      🗑️
+                                      삭제
                                     </button>
                                   </>
                                 )}
@@ -1393,14 +1393,14 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                           <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 shrink-0">
                             <button
                               onClick={() => setPatternModalEmp(emp)}
-                              className="text-[9px] px-1 py-0.5 bg-blue-50 text-blue-600 rounded border border-blue-200 font-bold"
+                              className="text-[9px] px-1 py-0.5 bg-emerald-50 text-[#1B5E20] rounded border border-emerald-200 font-bold cursor-pointer"
                               title="패턴 템플릿"
                             >
                               패턴
                             </button>
                             <button
                               onClick={() => handleCopyRow(emp)}
-                              className="text-[9px] px-1 py-0.5 bg-slate-100 text-slate-600 rounded border border-slate-200"
+                              className="text-[9px] px-1 py-0.5 bg-slate-100 text-slate-600 rounded border border-slate-200 cursor-pointer"
                               title="복사"
                             >
                               복사
@@ -1408,7 +1408,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                             {copiedScheduleRow && (
                               <button
                                 onClick={() => handlePasteRow(emp.id, emp.name)}
-                                className="text-[9px] px-1 py-0.5 bg-emerald-50 text-emerald-600 rounded border border-emerald-200 font-bold"
+                                className="text-[9px] px-1 py-0.5 bg-emerald-50 text-emerald-700 rounded border border-emerald-200 font-bold cursor-pointer"
                                 title="붙여넣기"
                               >
                                 붙여
@@ -1420,11 +1420,11 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
                       {/* 월 총근무시간 집계 열 */}
                       <td
-                        className={`sticky ${leftTotalHoursOffset} z-10 bg-white dark:bg-slate-900 px-1 py-2 border-r border-slate-200 dark:border-slate-800 text-center font-black text-slate-900 dark:text-white font-mono shadow-[2px_0_4px_rgba(0,0,0,0.06)] ${
+                        className={`sticky ${leftTotalHoursOffset} z-10 bg-white dark:bg-slate-900 px-1 py-2 border-r border-slate-200 dark:border-slate-800 text-center font-bold text-slate-900 dark:text-white tabular-nums shadow-[2px_0_4px_rgba(0,0,0,0.04)] ${
                           viewMode === "월간" ? "w-[80px] min-w-[80px]" : "w-[70px] min-w-[70px]"
                         }`}
                       >
-                        <div className="text-[11px] font-black">{stat.totalHours}시간</div>
+                        <div className="text-[11px] font-bold">{stat.totalHours}시간</div>
                         <div className="text-[9px] text-slate-400 font-normal">({stat.workDays}일)</div>
                       </td>
 
@@ -1437,12 +1437,12 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                           <td
                             key={d.day}
                             onClick={() => handleCellClick(emp.id, d.day, emp.name, code)}
-                            className={`p-1 border-r border-slate-100 dark:border-slate-800/80 cursor-pointer hover:ring-2 hover:ring-blue-500 transition-all select-none ${dayColumnMinClass} ${
-                              d.isSun ? "bg-[#FEF2F2]/30" : d.isSat ? "bg-[#EFF6FF]/30" : ""
+                            className={`p-1 border-r border-slate-100 dark:border-slate-800/80 cursor-pointer hover:ring-2 hover:ring-[#2E7D32]/50 transition-all select-none ${dayColumnMinClass} ${
+                              d.isSun ? "bg-rose-50/40" : d.isSat ? "bg-slate-50/70" : ""
                             }`}
                           >
                             {code ? (
-                              <div className={`w-full py-1.5 rounded-[6px] text-center font-bold text-[11px] transition-transform hover:scale-105 shadow-2xs ${info.badgeClass}`}>
+                              <div className={`w-full py-1.5 rounded-[6px] text-center font-bold text-[11px] transition-transform hover:scale-105 ${info.badgeClass}`}>
                                 {code}
                               </div>
                             ) : (
@@ -1461,35 +1461,35 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
 
             {/* 스케줄 작성자 전용 실시간 인원 카운트 */}
             <tfoot>
-              <tr className="bg-blue-50/70 dark:bg-blue-950/40 border-t-2 border-slate-300 dark:border-slate-700 font-extrabold text-blue-900 dark:text-blue-200">
-                <td className="sticky left-0 z-20 bg-blue-100/80 dark:bg-blue-950 px-3 py-1.5 text-left border-r border-slate-300 dark:border-slate-700 text-[11px]">
-                  ☀️ 주간 (A1~A7)
+              <tr className="bg-[#F1F8F4] dark:bg-emerald-950/30 border-t-2 border-slate-200 dark:border-slate-700 font-bold text-[#1B5E20] dark:text-emerald-200">
+                <td className="sticky left-0 z-20 bg-[#E8F5E9] dark:bg-emerald-950 px-3 py-1.5 text-left border-r border-slate-200 dark:border-slate-700 text-[11px]">
+                  주간 (A1~A7)
                 </td>
-                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-blue-100/80 dark:bg-blue-950 border-r border-slate-300 dark:border-slate-700`}></td>
+                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-[#E8F5E9] dark:bg-emerald-950 border-r border-slate-200 dark:border-slate-700`}></td>
                 {visibleDaysHeader.map((d) => (
-                  <td key={d.day} className={`px-1 py-1 border-r border-slate-300 dark:border-slate-700 font-mono text-[11px] ${dayColumnMinClass}`}>
+                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 dark:border-slate-700 tabular-nums text-[11px] ${dayColumnMinClass}`}>
                     {dailyDistributionMap[d.day]?.dayCount || 0}명
                   </td>
                 ))}
               </tr>
-              <tr className="bg-indigo-50/70 dark:bg-indigo-950/40 border-t border-slate-200 dark:border-slate-800 font-extrabold text-indigo-900 dark:text-indigo-200">
-                <td className="sticky left-0 z-20 bg-indigo-100/80 dark:bg-indigo-950 px-3 py-1.5 text-left border-r border-slate-300 dark:border-slate-700 text-[11px]">
-                  🌙 야간 (A8~)
+              <tr className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-700 dark:text-slate-200">
+                <td className="sticky left-0 z-20 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-left border-r border-slate-200 dark:border-slate-700 text-[11px]">
+                  야간 (A8~)
                 </td>
-                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-indigo-100/80 dark:bg-indigo-950 border-r border-slate-300 dark:border-slate-700`}></td>
+                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-slate-50 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700`}></td>
                 {visibleDaysHeader.map((d) => (
-                  <td key={d.day} className={`px-1 py-1 border-r border-slate-300 dark:border-slate-700 font-mono text-[11px] ${dayColumnMinClass}`}>
+                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 dark:border-slate-700 tabular-nums text-[11px] ${dayColumnMinClass}`}>
                     {dailyDistributionMap[d.day]?.nightCount || 0}명
                   </td>
                 ))}
               </tr>
-              <tr className="bg-slate-100 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 font-extrabold text-slate-700 dark:text-slate-300">
-                <td className="sticky left-0 z-20 bg-slate-200 dark:bg-slate-800 px-3 py-1.5 text-left border-r border-slate-300 dark:border-slate-700 text-[11px]">
-                  🌴 휴무/연차/반차자
+              <tr className="bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-300">
+                <td className="sticky left-0 z-20 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-left border-r border-slate-200 dark:border-slate-700 text-[11px]">
+                  휴무/연차/반차자
                 </td>
-                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-slate-200 dark:bg-slate-800 border-r border-slate-300 dark:border-slate-700`}></td>
+                <td className={`sticky ${viewMode === "월간" ? "left-[170px]" : "left-[130px]"} z-20 bg-slate-100 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700`}></td>
                 {visibleDaysHeader.map((d) => (
-                  <td key={d.day} className={`px-1 py-1 border-r border-slate-300 dark:border-slate-700 font-mono text-[11px] ${dayColumnMinClass}`}>
+                  <td key={d.day} className={`px-1 py-1 border-r border-slate-200 dark:border-slate-700 tabular-nums text-[11px] ${dayColumnMinClass}`}>
                     {dailyDistributionMap[d.day]?.leaveCount || 0}명
                   </td>
                 ))}
@@ -1500,25 +1500,25 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       </div>
 
       {/* 시간표 설명 표 (기본 접힘) */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3 sm:p-5 space-y-3 sm:space-y-4 shadow-sm">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
           <div className="min-w-0">
-            <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
-              📋 이카운트 근무 코드 & 시간 기준표
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+              이카운트 근무 코드 &amp; 시간 기준표
             </h3>
             <p className="text-[10px] sm:text-xs text-slate-400 mt-0.5">
-              Shift Master Legend · 보내주신 시간 기준표와 동일
+              Shift Master Legend · 근무 시간 기준표
             </p>
-            <span className="inline-block mt-1.5 text-[10px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 font-bold border border-orange-200 dark:bg-orange-950 dark:text-orange-200 dark:border-orange-800">
-              주황색 = 11시이후 야간/석근조
+            <span className="inline-block mt-1.5 text-[10px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200">
+              주황색 = 11시 이후 야간/석근조
             </span>
           </div>
           <button
             type="button"
             onClick={() => setShowMasterGrid((prev) => !prev)}
-            className="shrink-0 self-start text-[10px] sm:text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+            className="shrink-0 self-start text-[10px] sm:text-xs font-bold text-[#1B5E20] dark:text-emerald-400 hover:underline cursor-pointer"
           >
-            {showMasterGrid ? "표 접기 ▲" : "표 펼치기 ▼"}
+            {showMasterGrid ? "표 접기" : "표 펼치기"}
           </button>
         </div>
 
@@ -1549,39 +1549,39 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                   const itemLeave = MASTER_LEGEND_GRID.leaveCodes[i];
 
                   return (
-                    <tr key={i} className="border-b border-slate-200 dark:border-slate-800 font-mono">
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemA?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                    <tr key={i} className="border-b border-slate-200 dark:border-slate-800 tabular-nums">
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemA?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemA?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemA?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemA?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemA?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemB?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemB?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemB?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemB?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemB?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemB?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemC?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemC?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemC?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemC?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemC?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemC?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemD?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemD?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemD?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemD?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemD?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemD?.time || ""}
                       </td>
 
-                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemE?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 font-bold border-r border-slate-200 dark:border-slate-800 whitespace-nowrap ${itemE?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemE?.code || ""}
                       </td>
-                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemE?.highlight ? "bg-[#F8CBAD] text-[#7C2D12]" : "bg-white dark:bg-slate-900"}`}>
+                      <td className={`px-1.5 sm:px-2 py-1.5 border-r border-slate-300 dark:border-slate-700 whitespace-nowrap ${itemE?.highlight ? "bg-amber-50 text-amber-800" : "bg-white dark:bg-slate-900"}`}>
                         {itemE?.time || ""}
                       </td>
 
@@ -1608,7 +1608,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
             <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="font-extrabold text-slate-900 dark:text-white text-sm">
-                  ⚙️ 퀵 스탬프 팔레트 도장 코드 선택 (최대 12개)
+                  퀵 스탬프 팔레트 도장 코드 선택 (최대 12개)
                 </h3>
                 <p className="text-xs text-slate-400">자주 사용하는 12개 코드를 클릭해 팔레트에 등록하세요.</p>
               </div>
@@ -1627,7 +1627,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                         onClick={() => toggleCustomStampCode(cd)}
                         className={`px-3 py-1.5 rounded-xl font-bold border transition-all text-xs ${
                           isChecked
-                            ? "bg-blue-600 text-white border-blue-600 ring-2 ring-blue-300"
+                            ? "bg-[#1B5E20] text-white border-[#1B5E20] ring-2 ring-emerald-200"
                             : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200"
                         }`}
                       >
@@ -1649,7 +1649,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                         onClick={() => toggleCustomStampCode(cd)}
                         className={`px-3 py-1.5 rounded-xl font-bold border transition-all text-xs ${
                           isChecked
-                            ? "bg-blue-600 text-white border-blue-600 ring-2 ring-blue-300"
+                            ? "bg-[#1B5E20] text-white border-[#1B5E20] ring-2 ring-emerald-200"
                             : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200"
                         }`}
                       >
@@ -1664,7 +1664,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
             <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
               <button
                 onClick={() => setIsStampConfigOpen(false)}
-                className="px-4 py-2 bg-blue-600 text-white font-bold rounded-xl text-xs"
+                className="px-4 py-2 bg-[#1B5E20] hover:bg-[#144718] text-white font-bold rounded-xl text-xs cursor-pointer"
               >
                 설정 완료
               </button>
@@ -1677,7 +1677,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
       {editingEmpInfo && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
           <form onSubmit={handleSaveEmployeeInfo} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
-            <h3 className="font-bold text-slate-900 dark:text-white text-base">✏️ 사원 정보 수정</h3>
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">사원 정보 수정</h3>
             <div className="space-y-3 text-xs">
               <div>
                 <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">사원 성명</label>
@@ -1712,7 +1712,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 }}
                 className="px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-xl border border-red-200 flex items-center gap-1"
               >
-                🗑️ 사원 삭제
+                사원 삭제
               </button>
               <div className="flex space-x-2">
                 <button
@@ -1724,7 +1724,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl"
+                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#1B5E20] hover:bg-[#144718] rounded-xl cursor-pointer"
                 >
                   수정 완료
                 </button>
@@ -1774,7 +1774,7 @@ export default function WorkScheduleTable({ readOnly = false }: WorkScheduleTabl
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#1B5E20] hover:bg-[#144718] rounded-xl cursor-pointer"
               >
                 등록하기
               </button>
