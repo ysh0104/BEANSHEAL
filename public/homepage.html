@@ -56,6 +56,37 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/css/styles.css">
+  <script>document.documentElement.classList.add('cms-syncing');</script>
+  <style>
+    html.cms-syncing #header-quick-phone-number,
+    html.cms-syncing #gnb-mobile-phone-number,
+    html.cms-syncing #company-info-address,
+    html.cms-syncing #company-info-phone,
+    html.cms-syncing #company-info-email,
+    html.cms-syncing #company-info-hours,
+    html.cms-syncing #footer-company-name,
+    html.cms-syncing #footer-company-info-header,
+    html.cms-syncing #footer-company-address,
+    html.cms-syncing #footer-company-tel,
+    html.cms-syncing #floating-call-btn-number,
+    html.cms-syncing #faq-accordion-list {
+      opacity: 0;
+    }
+    #header-quick-phone-number,
+    #gnb-mobile-phone-number,
+    #company-info-address,
+    #company-info-phone,
+    #company-info-email,
+    #company-info-hours,
+    #footer-company-name,
+    #footer-company-info-header,
+    #footer-company-address,
+    #footer-company-tel,
+    #floating-call-btn-number,
+    #faq-accordion-list {
+      transition: opacity 0.15s ease;
+    }
+  </style>
 </head>
 <body>
 

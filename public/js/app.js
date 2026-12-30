@@ -4,16 +4,32 @@ import { DATA } from './data.js';
 /** 실시간 견적 산출기 전역 스위치 — false면 섹션·메뉴 숨김 */
 const QUOTE_CALCULATOR_GLOBALLY_ENABLED = false;
 
+// 페이지 로드 즉시 /api/cms 요청을 병렬로 시작해 깜빡임(FOUC) 방지
+const cmsFetchPromise =
+  typeof window !== 'undefined'
+    ? fetch('/api/cms', { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null)
+    : Promise.resolve(null);
+
 function applyQuoteCalculatorVisibility() {
   if (QUOTE_CALCULATOR_GLOBALLY_ENABLED) return;
   document.getElementById('calculator')?.classList.add('home-feature-hidden');
   document.querySelectorAll('a[href="#calculator"]').forEach((el) => el.classList.add('home-feature-hidden'));
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   applyQuoteCalculatorVisibility();
   initAutoLoginRedirect();
   trackVisitorAnalytics();
+
+  const safetyTimer = window.setTimeout(() => {
+    document.documentElement.classList.remove('cms-syncing');
+  }, 900);
+
+  await syncCmsFromServer();
+  window.clearTimeout(safetyTimer);
+
   loadDynamicCompanyInfo();
   initNavigation();
   initHeroSlider();
@@ -29,7 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initNoticePopup();
   initScrollAnimations();
   initStatCounterAnimation();
-  syncCmsFromServer();
+
+  document.documentElement.classList.remove('cms-syncing');
 
   window.addEventListener('storage', (e) => {
     if (e.key === 'beansheal_company_info' || e.key === 'beansheal_custom_company_info') {
@@ -59,9 +76,10 @@ function phoneToTelHref(phone) {
 
 async function syncCmsFromServer() {
   try {
-    const res = await fetch('/api/cms', { cache: 'no-store' });
-    if (!res.ok) return;
-    const json = await res.json();
+    const json = await Promise.race([
+      cmsFetchPromise,
+      new Promise((resolve) => window.setTimeout(() => resolve(null), 900)),
+    ]);
     if (!json?.success || !json?.data) return;
 
     const { company, faq, portfolio, calc, popup } = json.data;
@@ -69,33 +87,23 @@ async function syncCmsFromServer() {
     if (company && typeof company === 'object') {
       localStorage.setItem('beansheal_company_info', JSON.stringify(company));
       localStorage.setItem('beansheal_custom_company_info', JSON.stringify(company));
-      loadDynamicCompanyInfo();
     }
 
     if (Array.isArray(faq)) {
       localStorage.setItem('beansheal_faq_items', JSON.stringify(faq));
       localStorage.setItem('beansheal_custom_faqs', JSON.stringify(faq));
-      renderFaqSection();
     }
 
     if (Array.isArray(portfolio) && portfolio.length > 0) {
-      const prevRaw = localStorage.getItem('beansheal_portfolio_items');
       const nextRaw = JSON.stringify(portfolio);
       localStorage.setItem('beansheal_portfolio_items', nextRaw);
       localStorage.setItem('beansheal_custom_portfolio', nextRaw);
-      if (prevRaw !== nextRaw) {
-        renderPortfolio();
-      }
     }
 
     if (calc && typeof calc === 'object') {
-      const prevCalc = localStorage.getItem('beansheal_calc_options');
       const nextCalc = JSON.stringify(calc);
       localStorage.setItem('beansheal_calc_options', nextCalc);
       localStorage.setItem('beansheal_custom_calc_options', nextCalc);
-      if (prevCalc !== nextCalc) {
-        initQuoteCalculator();
-      }
     }
 
     if (popup && typeof popup === 'object') {
