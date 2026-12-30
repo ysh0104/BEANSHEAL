@@ -387,9 +387,9 @@ function AdminCmsContent() {
   // 6. 시스템 설정
   const [companyName, setCompanyName] = useState("(주)빈스힐");
   const [companyCeo, setCompanyCeo] = useState("홍길동");
-  const [companyAddress, setCompanyAddress] = useState("경기도 고양시 일산동구 견달산로 359 (주)빈스힐 본사 & 제1공장");
-  const [companyPhone, setCompanyPhone] = useState("031-900-0000");
-  const [companyFax, setCompanyFax] = useState("031-900-0001");
+  const [companyAddress, setCompanyAddress] = useState("충청남도 금산군 부리면 인삼약초공단로 16 (주)빈스힐 본사");
+  const [companyPhone, setCompanyPhone] = useState("041-752-2428");
+  const [companyFax, setCompanyFax] = useState("041-752-2428");
   const [companyEmail, setCompanyEmail] = useState("beansheal@beansheal.com");
   const [companyHours, setCompanyHours] = useState("평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00)");
 
