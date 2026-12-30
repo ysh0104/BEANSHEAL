@@ -5,6 +5,10 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { BRAND } from "@/lib/branding";
+import {
+  getAllCmsSettingsFromSupabase,
+  saveCmsSectionToSupabase,
+} from "@/app/actions/cmsActions";
 
 // 실제 고객 홈페이지에 등록된 공식 포트폴리오 30개 데이터 (1~24번 실제 생산 제품 + 25~30번 비어있는 준비중 슬롯)
 const officialPortfolioItems = [
@@ -469,6 +473,62 @@ function AdminCmsContent() {
         if (parsed.cta) setPopupCta(parsed.cta);
       }
     } catch (e) {}
+
+    // Supabase에서 최신 CMS 설정 동기화
+    void (async () => {
+      const res = await getAllCmsSettingsFromSupabase();
+      if (!res.success || !res.data) return;
+      const { company, faq, portfolio, calc, popup } = res.data;
+
+      if (calc && typeof calc === "object") {
+        if (calc.volume) setCalcVolume(Array.isArray(calc.volume) ? calc.volume.join("\n") : calc.volume);
+        if (calc.ingredient) setCalcIngredient(Array.isArray(calc.ingredient) ? calc.ingredient.join("\n") : calc.ingredient);
+        if (calc.packaging) setCalcPackaging(Array.isArray(calc.packaging) ? calc.packaging.join("\n") : calc.packaging);
+        if (calc.quantity) setCalcQuantity(Array.isArray(calc.quantity) ? calc.quantity.join("\n") : calc.quantity);
+        localStorage.setItem("beansheal_calc_options", JSON.stringify(calc));
+        localStorage.setItem("beansheal_custom_calc_options", JSON.stringify(calc));
+      }
+
+      if (Array.isArray(portfolio) && portfolio.length > 0) {
+        setPortfolioList(portfolio);
+        localStorage.setItem("beansheal_portfolio_items", JSON.stringify(portfolio));
+        localStorage.setItem("beansheal_custom_portfolio", JSON.stringify(portfolio));
+      }
+
+      if (Array.isArray(faq)) {
+        setFaqItems(faq);
+        localStorage.setItem("beansheal_faq_items", JSON.stringify(faq));
+        localStorage.setItem("beansheal_custom_faqs", JSON.stringify(faq));
+      }
+
+      if (company && typeof company === "object") {
+        if (company.name) setCompanyName(company.name);
+        if (company.ceo) setCompanyCeo(company.ceo);
+        if (company.address) setCompanyAddress(company.address);
+        if (company.phone) setCompanyPhone(company.phone);
+        if (company.fax) setCompanyFax(company.fax);
+        if (company.email) setCompanyEmail(company.email);
+        if (company.hours) setCompanyHours(company.hours);
+        localStorage.setItem("beansheal_company_info", JSON.stringify(company));
+        localStorage.setItem("beansheal_custom_company_info", JSON.stringify(company));
+      }
+
+      if (popup && typeof popup === "object") {
+        setPopupEnabled(popup.enabled !== false);
+        if (popup.badge) setPopupBadge(popup.badge);
+        if (popup.title) setPopupTitle(popup.title);
+        if (popup.subtitle) setPopupSubTitle(popup.subtitle);
+        if (popup.b1Title) setPopupB1Title(popup.b1Title);
+        if (popup.b1Desc) setPopupB1Desc(popup.b1Desc);
+        if (popup.b2Title) setPopupB2Title(popup.b2Title);
+        if (popup.b2Desc) setPopupB2Desc(popup.b2Desc);
+        if (popup.b3Title) setPopupB3Title(popup.b3Title);
+        if (popup.b3Desc) setPopupB3Desc(popup.b3Desc);
+        if (popup.cta) setPopupCta(popup.cta);
+        localStorage.setItem("beansheal_notice_popup", JSON.stringify(popup));
+        localStorage.setItem("beansheal_custom_notice_popup", JSON.stringify(popup));
+      }
+    })();
   }, []);
 
   // 수동 저장 헬퍼
@@ -562,7 +622,7 @@ function AdminCmsContent() {
   };
 
   // 견적 산출기 저장
-  const handleSaveCalcOptions = () => {
+  const handleSaveCalcOptions = async () => {
     const payload = {
       volume: calcVolume,
       ingredient: calcIngredient,
@@ -571,7 +631,12 @@ function AdminCmsContent() {
     };
     localStorage.setItem("beansheal_calc_options", JSON.stringify(payload));
     localStorage.setItem("beansheal_custom_calc_options", JSON.stringify(payload));
-    alert("견적 산출기 선택 옵션이 성공적으로 저장되어 메인 고객 홈페이지에 반영되었습니다.");
+    const res = await saveCmsSectionToSupabase("calc", payload);
+    if (!res.success) {
+      alert(`서버 저장 중 오류가 발생했습니다: ${res.error || "알 수 없는 오류"}`);
+      return;
+    }
+    alert("견적 산출기 선택 옵션이 서버(DB)에 저장되어 모든 고객 홈페이지에 반영되었습니다.");
   };
 
   // 포트폴리오 필터 및 저장
@@ -581,7 +646,7 @@ function AdminCmsContent() {
     return true;
   });
 
-  const handleSavePortfolioCard = (e: React.FormEvent) => {
+  const handleSavePortfolioCard = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editCard) return;
 
@@ -597,8 +662,13 @@ function AdminCmsContent() {
     setPortfolioList(updated);
     localStorage.setItem("beansheal_portfolio_items", JSON.stringify(updated));
     localStorage.setItem("beansheal_custom_portfolio", JSON.stringify(updated));
+    const res = await saveCmsSectionToSupabase("portfolio", updated);
     setEditCard(null);
-    alert(`#${editCard.id} 포트폴리오 슬롯 정보가 저장되어 메인 홈페이지에 반영되었습니다.`);
+    if (!res.success) {
+      alert(`서버 저장 중 오류가 발생했습니다: ${res.error || "알 수 없는 오류"}`);
+      return;
+    }
+    alert(`#${editCard.id} 포트폴리오 슬롯 정보가 서버(DB)에 저장되어 메인 홈페이지에 반영되었습니다.`);
   };
 
   // FAQ 추가/삭제/저장
@@ -617,14 +687,19 @@ function AdminCmsContent() {
     setFaqItems(updated);
   };
 
-  const handleSaveFaqs = () => {
+  const handleSaveFaqs = async () => {
     localStorage.setItem("beansheal_faq_items", JSON.stringify(faqItems));
     localStorage.setItem("beansheal_custom_faqs", JSON.stringify(faqItems));
-    alert("자주 묻는 질문(FAQ) 목록이 저장되어 메인 홈페이지에 반영되었습니다.");
+    const res = await saveCmsSectionToSupabase("faq", faqItems);
+    if (!res.success) {
+      alert(`서버 저장 중 오류가 발생했습니다: ${res.error || "알 수 없는 오류"}`);
+      return;
+    }
+    alert("자주 묻는 질문(FAQ) 목록이 서버(DB)에 저장되어 모든 고객 홈페이지에 반영되었습니다.");
   };
 
   // 회사 정보 저장
-  const handleSaveCompanyInfo = (e: React.FormEvent) => {
+  const handleSaveCompanyInfo = async (e: React.FormEvent) => {
     e.preventDefault();
     const compPayload = {
       name: companyName,
@@ -637,11 +712,16 @@ function AdminCmsContent() {
     };
     localStorage.setItem("beansheal_company_info", JSON.stringify(compPayload));
     localStorage.setItem("beansheal_custom_company_info", JSON.stringify(compPayload));
-    alert("회사 기본 정보 및 본사 주소가 변경되었습니다. 메인 사이트 푸터와 지도에 즉시 반영됩니다.");
+    const res = await saveCmsSectionToSupabase("company", compPayload);
+    if (!res.success) {
+      alert(`서버 저장 중 오류가 발생했습니다: ${res.error || "알 수 없는 오류"}`);
+      return;
+    }
+    alert("회사 기본 정보 및 본사 주소가 서버(DB)에 저장되었습니다. 모든 방문자 화면에 즉시 반영됩니다.");
   };
 
   // 팝업 설정 저장
-  const handleSavePopupInfo = (e: React.FormEvent) => {
+  const handleSavePopupInfo = async (e: React.FormEvent) => {
     e.preventDefault();
     const popupPayload = {
       enabled: popupEnabled,
@@ -658,6 +738,11 @@ function AdminCmsContent() {
     };
     localStorage.setItem("beansheal_notice_popup", JSON.stringify(popupPayload));
     localStorage.setItem("beansheal_custom_notice_popup", JSON.stringify(popupPayload));
+    const res = await saveCmsSectionToSupabase("popup", popupPayload);
+    if (!res.success) {
+      alert(`서버 저장 중 오류가 발생했습니다: ${res.error || "알 수 없는 오류"}`);
+      return;
+    }
     alert("메인 프로모션 팝업 설정이 동기화 저장되었습니다.");
   };
 

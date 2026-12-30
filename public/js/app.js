@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNoticePopup();
   initScrollAnimations();
   initStatCounterAnimation();
+  syncCmsFromServer();
 
   window.addEventListener('storage', (e) => {
     if (e.key === 'beansheal_company_info' || e.key === 'beansheal_custom_company_info') {
@@ -54,6 +55,56 @@ function initAutoLoginRedirect() {
 function phoneToTelHref(phone) {
   const digits = String(phone || "").replace(/\D/g, "");
   return digits ? `tel:${digits}` : "tel:0319692428";
+}
+
+async function syncCmsFromServer() {
+  try {
+    const res = await fetch('/api/cms', { cache: 'no-store' });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (!json?.success || !json?.data) return;
+
+    const { company, faq, portfolio, calc, popup } = json.data;
+
+    if (company && typeof company === 'object') {
+      localStorage.setItem('beansheal_company_info', JSON.stringify(company));
+      localStorage.setItem('beansheal_custom_company_info', JSON.stringify(company));
+      loadDynamicCompanyInfo();
+    }
+
+    if (Array.isArray(faq)) {
+      localStorage.setItem('beansheal_faq_items', JSON.stringify(faq));
+      localStorage.setItem('beansheal_custom_faqs', JSON.stringify(faq));
+      renderFaqSection();
+    }
+
+    if (Array.isArray(portfolio) && portfolio.length > 0) {
+      const prevRaw = localStorage.getItem('beansheal_portfolio_items');
+      const nextRaw = JSON.stringify(portfolio);
+      localStorage.setItem('beansheal_portfolio_items', nextRaw);
+      localStorage.setItem('beansheal_custom_portfolio', nextRaw);
+      if (prevRaw !== nextRaw) {
+        renderPortfolio();
+      }
+    }
+
+    if (calc && typeof calc === 'object') {
+      const prevCalc = localStorage.getItem('beansheal_calc_options');
+      const nextCalc = JSON.stringify(calc);
+      localStorage.setItem('beansheal_calc_options', nextCalc);
+      localStorage.setItem('beansheal_custom_calc_options', nextCalc);
+      if (prevCalc !== nextCalc) {
+        initQuoteCalculator();
+      }
+    }
+
+    if (popup && typeof popup === 'object') {
+      localStorage.setItem('beansheal_notice_popup', JSON.stringify(popup));
+      localStorage.setItem('beansheal_custom_notice_popup', JSON.stringify(popup));
+    }
+  } catch (e) {
+    // 네트워크 오류 시 로컬/기본값 유지
+  }
 }
 
 function loadDynamicCompanyInfo() {
